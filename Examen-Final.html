@@ -399,6 +399,41 @@ body{font-family:'Inter','Segoe UI',sans-serif;background:var(--bg);color:var(--
   </section>
 </template>
 
+<!-- ================================================================
+     ⚙️ CONFIGURACIÓN FIREBASE — EDITA ESTA SECCIÓN
+     ================================================================
+     Pega aquí abajo los valores de TU proyecto Firebase.
+     
+     ¿Es seguro tener la API key pública en GitHub? SÍ, porque:
+     1. Restringes la API key a tu dominio en Google Cloud Console
+     2. Las Security Rules de Firestore protegen los datos
+     3. Las Storage Rules protegen las evidencias
+     
+     Si dejas los valores "REEMPLAZAR_...", el examen funciona
+     en MODO DEMO (sin Firebase, con localStorage).
+     ================================================================ -->
+<script>
+
+window.FIREBASE_CONFIG = {         
+  apiKey: "AIzaSyDHC-j7RMJ5t9TBY-Z5BnRPpvn3Dvun9EY",
+  authDomain: "uniti-examenes.firebaseapp.com",
+  projectId: "uniti-examenes",
+  storageBucket: "uniti-examenes.firebasestorage.app",
+  messagingSenderId: "976953182186",
+  appId: "1:976953182186:web:dc99d84f564cfc03795493"
+};
+
+window.EXAM_CONFIG = {
+  collection:               "examenes_razonamiento",
+  subject:                  "Razonamiento Lógico-Matemático",
+  professorEmail:           "ja.cerda.r@gmail.com",
+  defaultDurationMinutes:   90,
+  minDurationMinutes:       60,
+  maxDurationMinutes:       360,
+  evidencePath:             "evidencias/razonamiento"
+};
+</script>
+
 <script>
 /* EXAM DATA · Razonamiento Lógico-Matemático */
 const EXAM = {
@@ -472,7 +507,8 @@ function initFirebase(){
   document.getElementById('demoBanner').classList.remove('hidden');FIREBASE_ENABLED=false;return false;
 }
 async function handleAuthState(user){
-  if(user){currentUser=user;try{const idToken=await user.getIdTokenResult();isProfessor=idToken.claims.role==="professor"}catch(e){isProfessor=false}showApp()}
+  if(user){currentUser=user;try{const idToken=await user.getIdTokenResult();      isProfessor = (user.email === examConfig.professorEmail);
+}catch(e){isProfessor=false}showApp()}
   else{currentUser=null;isProfessor=false;if(FIREBASE_ENABLED)showLogin();else{currentUser={uid:"demo-student",email:"demo@uniti.edu.mx",displayName:"Alumno Demo"};isProfessor=false;showApp()}}
 }
 function showLogin(){document.getElementById('loginScreen').classList.remove('hidden');document.getElementById('mainApp').classList.add('hidden')}
