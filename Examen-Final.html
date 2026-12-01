@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- ══════════════════════════════════════════════════════════════════
      EXAMEN FINAL · RAZONAMIENTO LÓGICO-MATEMÁTICO · UNITI
-     VERSIÓN: v5.0 · cancelación de entrega de evidencias
+     VERSIÓN: v5.1 · cancelación con borrado físico en Drive
      Funciones: Firebase (Auth + Firestore), envío de evidencias a Drive
      vía Apps Script, panel docente, modo alternativo con apertura por
      ejercicio, «Enviar examen» oculto hasta el final,
@@ -448,7 +448,7 @@ body{font-family:'Inter','Segoe UI',sans-serif;background:var(--bg);color:var(--
 
       <section class="evidence-card">
         <h2>📎 Evidencia del Procedimiento-Solucionario</h2>
-        <p class="desc">Sube tu procedimiento completo en <strong>PDF</strong> o <strong>imagen-foto de tu cuaderno</strong>. Máximo <strong>5 archivos</strong> en total. Usa el botón <strong>Enviar evidencia</strong> para mandarlos al docente. Si te equivocas: la <strong>×</strong> quita un archivo pendiente y el botón <strong>Cancelar entrega</strong> retira uno ya enviado (recuperas ese espacio; el archivo físico en Drive no se elimina).</p>
+        <p class="desc">Sube tu procedimiento completo en <strong>PDF</strong> o <strong>imagen-foto de tu cuaderno</strong>. Máximo <strong>5 archivos</strong> en total. Usa el botón <strong>Enviar evidencia</strong> para mandarlos al docente. Si te equivocas: la <strong>×</strong> quita un archivo pendiente y el botón <strong>Cancelar entrega</strong> retira uno ya enviado (recuperas ese espacio y el archivo se elimina de Drive).</p>
         <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
           <div class="icon">📤</div>
           <div class="text">Arrastra archivos o haz clic para seleccionar</div>
@@ -474,7 +474,7 @@ body{font-family:'Inter','Segoe UI',sans-serif;background:var(--bg);color:var(--
     <!-- PROFESSOR VIEW -->
     <div id="profView" class="hidden">
       <section class="info-card">
-        <h2>🎓 Panel del Docente · Dr. J. Adrián Cerda R. <span style="font-size:.72rem;font-weight:600;color:var(--muted);vertical-align:middle">· v5.0</span></h2>
+        <h2>🎓 Panel del Docente · Dr. J. Adrián Cerda R. <span style="font-size:.72rem;font-weight:600;color:var(--muted);vertical-align:middle">· v5.1</span></h2>
         <div class="prof-tabs">
           <button class="prof-tab active" data-ptab="students" onclick="switchProfTab('students')">👥 Estudiantes</button>
           <button class="prof-tab" data-ptab="config" onclick="switchProfTab('config')">⚙️ Configuración</button>
@@ -1673,18 +1673,20 @@ function renderFileList(){
 }
 function removeFile(idx){STATE.files.splice(idx,1);renderFileList()}
 
-/* v5.0: cancela la entrega de un archivo YA ENVIADO.
-   Lo quita del registro en Firestore (desaparece del panel del docente y libera
-   un espacio para reemplazarlo); el archivo físico en Drive no se elimina. */
+/* v5.1: cancela la entrega de un archivo YA ENVIADO.
+   Quita el registro en Firestore (desaparece del panel del docente y libera un
+   espacio) y envía a la papelera de Drive el archivo físico vía Apps Script. */
 async function cancelEvidence(idx){
   const f=STATE.files[idx];
   if(!f||!f.enviado)return;
   if(STATE.submitted){toast('El examen ya fue enviado: ya no puedes cancelar entregas','warning');return}
   const cerrada=cfgCache.evidenciasAbiertas===false;
-  let msg=`¿Cancelar la entrega de "${f.name}"?\n\nEl archivo dejará de aparecer en tu registro y en el panel del docente, y recuperarás un espacio para subir un reemplazo.\n\nNota: el archivo físico guardado en Drive no se elimina.`;
+  let msg=`¿Cancelar la entrega de "${f.name}"?\n\nEl archivo dejará de aparecer en tu registro y en el panel del docente, recuperarás un espacio para subir un reemplazo y se enviará a la papelera de Drive.`;
   if(cerrada)msg='La recepción de evidencias está cerrada por el docente.\n\n'+msg+'\n(No podrás subir un reemplazo hasta que el docente la reabra.)';
   if(!confirm(msg))return;
   if(!FIREBASE_ENABLED||!currentUser){f.enviado=false;renderFileList();toast('Entrega cancelada','success');return}
+  const drv=await borrarEnDrive(f);
+  if(!drv.ok && !confirm('No se pudo borrar de Drive ('+drv.error+').\n\n¿Cancelar solo el registro? El archivo seguirá en la carpeta de Drive del docente.')) return;
   try{
     const ref=FB.db.collection(examConfig.collection).doc(STATE.examDocId);
     const snap=await ref.get();
@@ -1701,6 +1703,35 @@ async function cancelEvidence(idx){
   }catch(e){
     console.error(e);
     toast('No se pudo cancelar la entrega: '+e.message,'error');
+  }
+}
+
+/* v5.1: pide al Apps Script enviar a la papelera de Drive el archivo ya enviado.
+   El script valida la sesión, lee el registro del examen con el propio token del
+   alumno (las reglas de Firestore exigen que sea suyo) y solo borra archivos
+   cuyo nombre comienza con su matrícula. */
+async function borrarEnDrive(f){
+  try{
+    const m=(f.url||'').match(/\/d\/([A-Za-z0-9_-]+)/);
+    if(!m) return {ok:false, error:'sin identificador de Drive'};
+    const idToken=await FB.auth.currentUser.getIdToken();
+    const res=await fetch(examConfig.driveEndpoint,{
+      method:"POST",
+      headers:{ "Content-Type":"text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action:"delete",
+        idToken,
+        examDocId: STATE.examDocId,
+        collection: examConfig.collection,
+        fileId: m[1]
+      })
+    });
+    const j=await res.json();
+    if(!j.ok) return {ok:false, error:j.error||'error desconocido'};
+    return {ok:true};
+  }catch(e){
+    console.error(e);
+    return {ok:false, error:e.message};
   }
 }
 
@@ -1742,6 +1773,7 @@ async function uploadEvidenceToCloud(examId, file){
         action:"upload",
         idToken,
         matricula,
+        collection: examConfig.collection,
         subject: examConfig.subject,
         examId: examConfig.examId,
         name: `${alumno}_${file.name}`,
