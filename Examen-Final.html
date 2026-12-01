@@ -434,7 +434,7 @@ body{font-family:'Inter','Segoe UI',sans-serif;background:var(--bg);color:var(--
       </section>
 
       <div class="instructions">
-        <strong>Instrucciones.</strong> Resuelve cada ejercicio. Los ítems abiertos (análisis y justificaciones) requieren procedimiento. <strong>Tu examen se auto-evalúa al enviar; sube tus procedimientos como evidencia (PDF o fotos de tu cuaderno, máximo 5 archivos, un archivo por ejercicio) con el botón "Enviar evidencia" para la revisión final de tu maestro el Dr. J. Adrián Cerda R.</strong>
+        <strong>Instrucciones.</strong> Resuelve cada ejercicio en tu cuaderno, luego contesta. Algunos ítems abiertos (análisis y justificaciones) requieren procedimiento. <strong>Tu examen se auto-evalúa al enviar; sube tus procedimientos como evidencia (PDF o fotos de tu cuaderno, máximo 5 archivos, un archivo por ejercicio) con el botón "Enviar evidencia" para la revisión final de tu maestro el Dr. J. Adrián Cerda R.</strong>
       </div>
 
       <div class="progress-strip">
@@ -629,13 +629,13 @@ window.EXAM_CONFIG = {
 const EXAM = {
   exercises: [
     {
-      id:1,title:"Ejercicio 1 · Cuadro de oposición",points:20,
+      id:1,title:"Ejercicio 1 · Realiza el diagrama del Cuadro de oposición en tu cuaderno",points:20,
       intro:'Dada la proposición categórica: <div class="proposition">"Todos los algoritmos son deterministas."</div>Establece las oraciones correspondientes a cada relación del cuadro de oposición.',
       items:[
-        {id:"1.a",type:"text",pts:3,label:"a) Proposición A (universal afirmativa)",prompt:"Escribe la proposición A (Todos los S son P):",accept:["todos los algoritmos son deterministas","todos los algoritmos son deterministas."],explanation:'A: "Todos los algoritmos son deterministas."'},
-        {id:"1.b",type:"text",pts:3,label:"b) Proposición E (universal negativa)",prompt:"Escribe la proposición E (Ningún S es P):",accept:["ningun algoritmo es determinista","ningun algoritmo es determinista.","ningún algoritmo es determinista","ningún algoritmo es determinista."],explanation:'E: "Ningún algoritmo es determinista."'},
-        {id:"1.c",type:"text",pts:3,label:"c) Proposición I (particular afirmativa)",prompt:"Escribe la proposición I (Algún S es P):",accept:["algun algoritmo es determinista","algun algoritmo es determinista.","algún algoritmo es determinista","algún algoritmo es determinista.","algunos algoritmos son deterministas","algunos algoritmos son deterministas."],explanation:'I: "Algún algoritmo es determinista."'},
-        {id:"1.d",type:"text",pts:3,label:"d) Proposición O (particular negativa)",prompt:"Escribe la proposición O (Algún S no es P):",accept:["algun algoritmo no es determinista","algun algoritmo no es determinista.","algún algoritmo no es determinista","algún algoritmo no es determinista.","algunos algoritmos no son deterministas","algunos algoritmos no son deterministas."],explanation:'O: "Algún algoritmo no es determinista."'},
+        {id:"1.a",type:"text",pts:3,label:"a) Proposición A (universal afirmativa)",prompt:"Escribe la proposición A:",accept:["todos los algoritmos son deterministas","todos los algoritmos son deterministas."],explanation:'A: "Todos los algoritmos son deterministas."'},
+        {id:"1.b",type:"text",pts:3,label:"b) Proposición E (universal negativa)",prompt:"Escribe la proposición E:",accept:["ningun algoritmo es determinista","ningun algoritmo es determinista.","ningún algoritmo es determinista","ningún algoritmo es determinista."],explanation:'E: "Ningún algoritmo es determinista."'},
+        {id:"1.c",type:"text",pts:3,label:"c) Proposición I (particular afirmativa)",prompt:"Escribe la proposición I:",accept:["algun algoritmo es determinista","algun algoritmo es determinista.","algún algoritmo es determinista","algún algoritmo es determinista.","algunos algoritmos son deterministas","algunos algoritmos son deterministas."],explanation:'I: "Algún algoritmo es determinista."'},
+        {id:"1.d",type:"text",pts:3,label:"d) Proposición O (particular negativa)",prompt:"Escribe la proposición O:",accept:["algun algoritmo no es determinista","algun algoritmo no es determinista.","algún algoritmo no es determinista","algún algoritmo no es determinista.","algunos algoritmos no son deterministas","algunos algoritmos no son deterministas."],explanation:'O: "Algún algoritmo no es determinista."'},
         {id:"1.e",type:"mc",pts:4,label:"e) Contradictorias",prompt:"¿Qué proposiciones son contradictorias?",options:["A y E","A y O, E y I","I y O","A y I"],answer:1,explanation:"A-O y E-I son contradictorias."},
         {id:"1.f",type:"mc",pts:4,label:"f) Contrarias",prompt:"¿Qué proposiciones son contrarias?",options:["A y E","A y O","E y I","I y O"],answer:0,explanation:"A y E son contrarias."}
       ]
@@ -648,18 +648,18 @@ const EXAM = {
         {id:"2.b",type:"num",pts:4,label:"b) Solo A",prompt:"¿Cuántos usan únicamente A?",accept:23,explanation:"35−12=23."},
         {id:"2.c",type:"num",pts:4,label:"c) Solo B",prompt:"¿Cuántos usan únicamente B?",accept:16,explanation:"28−12=16."},
         {id:"2.d",type:"num",pts:3,label:"d) Ninguno",prompt:"¿Cuántos no usan ninguna?",accept:9,explanation:"60−51=9."},
-        {id:"2.e",type:"num",pts:4,label:"e) |A∪B| y |A∩B|",prompt:"Calcula |A∪B| y |A∩B|. Ingresa los dos valores separados por coma:",accept:[51,12],explanation:"|A∪B|=51, |A∩B|=12."}
+        {id:"2.e",type:"num",pts:4,label:"e) Cálculo de cardinalidades |A∪B| y |A∩B|",prompt:"Calcula el número de elementos|A∪B| y |A∩B|. Ingresa los dos valores separados por coma:",accept:[51,12],explanation:"|A∪B|=51, |A∩B|=12."}
       ]
     },
     {
       id:3,title:"Ejercicio 3 · Porcentajes y regla de tres",points:20,
-      intro:'Un equipo de cómputo cuesta $18,000. Descuento del 15% y luego IVA del 16% sobre el precio descontado.',
+      intro:'Un equipo de cómputo cuesta $18,000. Aplique un descuento del 15% y luego IVA del 16% sobre el precio descontado.',
       items:[
         {id:"3.a",type:"num",pts:4,label:"a) Monto del descuento",prompt:"Calcula el descuento (15% de $18,000):",accept:2700,explanation:"18,000×0.15=2,700."},
         {id:"3.b",type:"num",pts:4,label:"b) Precio con descuento",prompt:"Calcula el precio con descuento:",accept:15300,explanation:"18,000−2,700=15,300."},
         {id:"3.c",type:"num",pts:4,label:"c) Monto del IVA",prompt:"Calcula el IVA (16% sobre el descontado):",accept:2448,explanation:"15,300×0.16=2,448."},
         {id:"3.d",type:"num",pts:4,label:"d) Precio final",prompt:"Determina el precio final:",accept:17748,explanation:"15,300+2,448=17,748."},
-        {id:"3.e",type:"num",pts:4,label:"e) Regla de tres",prompt:"Si 3 programadores tardan 12 días, ¿cuántos días tardarán 4?",accept:9,explanation:"(3×12)/4=9 días."}
+        {id:"3.e",type:"num",pts:4,label:"e) Regla de tres",prompt:"Si 3 programadores tardan 12 días, ¿cuántos días tardarán 4 programadores?",accept:9,explanation:"(3×12)/4=9 días."}
       ]
     },
     {
@@ -668,17 +668,17 @@ const EXAM = {
       items:[
         {id:"4.a",type:"truthtable",pts:10,label:"a) Tabla de verdad",prompt:"Completa la tabla (V o F):",truthtable:{vars:["p","q"],cols:[{name:"p→q",values:["V","F","V","V"]},{name:"¬q",values:["F","V","F","V"]},{name:"¬p",values:["F","F","V","V"]},{name:"¬q→¬p",values:["V","F","V","V"]},{name:"(p→q)↔(¬q→¬p)",values:["V","V","V","V"],isResult:true}],rows:[["V","V"],["V","F"],["F","V"],["F","F"]]},explanation:"La última columna es toda V → tautología."},
         {id:"4.b",type:"mc",pts:5,label:"b) Tipo de proposición",prompt:"La proposición es:",options:["Tautología","Contradicción","Contingencia"],answer:0,explanation:"Tautología: última columna toda V."},
-        {id:"4.c",type:"mc",pts:5,label:"c) Ley lógica",prompt:"¿Qué ley se ilustra?",options:["Modus ponens","Contrarrecíproco (contrapositiva)","De Morgan","Distributiva"],answer:1,explanation:"Ley del contrarrecíproco: (p→q)↔(¬q→¬p)."}
+        {id:"4.c",type:"mc",pts:5,label:"c) Ley lógica",prompt:"¿Qué ley lógica se ilustra?",options:["Modus ponens","Contrarrecíproco (contrapositiva)","De Morgan","Distributiva"],answer:1,explanation:"Ley del contrarrecíproco: (p→q)↔(¬q→¬p)."}
       ]
     },
     {
       id:5,title:"Ejercicio 5 · Argumentación: válida, sólida y consistente",points:20,
       intro:'<strong>Argumento A:</strong><div class="proposition">Si el sistema está actualizado, los datos son confiables. Los datos son confiables. Luego, el sistema está actualizado.</div><strong>Argumento B:</strong><div class="proposition">Todos los procesos verificados son seguros. La autenticación es verificada. Luego, la autenticación es segura.</div>',
       items:[
-        {id:"5.a",type:"open",pts:3,label:"a) Premisas y conclusión",prompt:"Para cada argumento (A y B), identifica premisas y conclusión:",placeholder:"Argumento A:\nP1:...\nP2:...\nC:...\n\nArgumento B:\nP1:...\nP2:...\nC:...",explanation:"A: P1=p→q, P2=q, C=p. B: P1=Todo M es P, P2=S es M, C=S es P."},
+        {id:"5.a",type:"open",pts:3,label:"a) Premisas y conclusión",prompt:"Para cada argumento (A y B), identifica sus premisas y conclusión:",placeholder:"Argumento A:\nP1:...\nP2:...\nC:...\n\nArgumento B:\nP1:...\nP2:...\nC:...",explanation:"A: P1=p→q, P2=q, C=p. B: P1=Todo M es P, P2=S es M, C=S es P."},
         {id:"5.b",type:"open",pts:3,label:"b) Formalización",prompt:"Formaliza cada argumento con variables proposicionales:",placeholder:"Argumento A:\np:...\nq:...\nP1: p→q\n...\n\nArgumento B:\n(Silogismo categórico)...",explanation:"A: p→q, q ⊢ p (falacia). B: ∀x(V(x)→S(x)), V(a) ⊢ S(a) (válido, Barbara)."},
-        {id:"5.c",type:"mc",pts:4,label:"c) Validez del Argumento A",prompt:"Argumento A — ¿Es válido?",options:["Válido","Inválido (afirmación del consecuente)","Inválido (negación del antecedente)"],answer:1,explanation:"A es inválido: falacia de afirmación del consecuente."},
-        {id:"5.c2",type:"mc",pts:4,label:"c) Validez del Argumento B",prompt:"Argumento B — ¿Es válido?",options:["Válido (silogismo Barbara)","Inválido","Válido pero no sólido"],answer:0,explanation:"B es válido: silogismo categórico Barbara."},
+        {id:"5.c",type:"mc",pts:4,label:"c) Validez del Argumento A",prompt:"El Argumento A — ¿Es válido?",options:["Válido","Inválido (afirmación del consecuente)","Inválido (negación del antecedente)"],answer:1,explanation:"A es inválido: falacia de afirmación del consecuente."},
+        {id:"5.c2",type:"mc",pts:4,label:"c) Validez del Argumento B",prompt:"El Argumento B — ¿Es válido?",options:["Válido (silogismo Barbara)","Inválido","Válido pero no sólido"],answer:0,explanation:"B es válido: silogismo categórico Barbara."},
         {id:"5.d",type:"open",pts:3,label:"d) Solidez y consistencia",prompt:"Explica si cada argumento es sólido y consistente. Justifica:",placeholder:"Argumento A:\nSólido: No (inválido).\nConsistente:...\n\nArgumento B:\nSólido:...\nConsistente:...",explanation:"A: no sólido (inválido). B: sólido si premisas verdaderas. Ambos consistentes."},
         {id:"5.e",type:"mat",pts:3,label:"e) Cuadro comparativo",prompt:"Empareja cada concepto con su definición:",left:[{key:"c1",label:"Validez"},{key:"c2",label:"Solidez"},{key:"c3",label:"Consistencia"}],right:[{key:"a",label:"Las premisas no se contradicen"},{key:"b",label:"Si premisas V, conclusión V"},{key:"c",label:"Válido + premisas verdaderas"}],answer:{c1:"b",c2:"c",c3:"a"},explanation:"Validez=b, Solidez=c, Consistencia=a."}
       ]
