@@ -2576,38 +2576,43 @@ function reviewStudent(examId){
   abrirRevision(ex);
 }
 
+/* Formato: sin decimales si es entero, dos cifras si no */
+function fmt(n){
+  const v=Math.round(Number(n)*100)/100;
+  return Number.isInteger(v)?String(v):v.toFixed(2);
+}
+
 function abrirRevision(ex){
-  const ans = ex.respuestas || {};
-  const ovr0 = ex.ajustesDocente || {};
-  const ej0 = ex.ajustesEjercicio || {};
-  const s = evaluateExam(ans, ovr0, ej0);
-  REV = { examId: ex.id, ans, ovr: ovr0, ej: ej0, s };
+  const ans=ex.respuestas||{};
+  const ovr0=ex.ajustesDocente||{};
+  const ej0=ex.ajustesEjercicio||{};
+  const s=evaluateExam(ans,ovr0,ej0);
+  REV={examId:ex.id, ans};
 
   let filas='';
   EXAM.exercises.forEach(e=>{
-    const pe = s.perExercise.find(p=>p.id===e.id);
-    const manual = typeof ej0[e.id]==='number';
+    const pe=s.perExercise.find(p=>p.id===e.id);
+    const manual=typeof ej0[e.id]==='number';
     filas+=`<tr class="rev-ex">
       <td colspan="4"><strong>${esc(e.title)} (${e.points} pts)</strong></td>
       <td>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
           <span style="font-size:.8rem">Puntaje:</span>
           <input type="text" inputmode="decimal" class="rev-ej-score" data-ej="${e.id}" data-max="${e.points}"
-            data-manual="${manual?'1':''}"
-            value="${pe.earned}" oninput="onEjInput(this)" onblur="recalcularRevision()">
+            data-manual="${manual?'1':''}" value="${fmt(pe.earned)}"
+            oninput="onEjInput(this)" onblur="recalcularRevision()" style="width:80px">
           <span style="font-size:.8rem">/ ${e.points}</span>
         </div>
-        <div style="font-size:.72rem;color:var(--muted)">Automático: <span class="rev-ej-auto" data-ej="${e.id}">${pe.automatico}</span></div>
+        <div style="font-size:.72rem;color:var(--muted)">Automático: <span class="rev-ej-auto" data-ej="${e.id}">${fmt(pe.automatico)}</span></div>
       </td>
     </tr>`;
     e.items.forEach(item=>{
-      const auto=evaluateItem(item, ans, {});
-      const dec = ovr0[item.id]===true ? 'true' : ovr0[item.id]===false ? 'false' : '';
-      filas+=`<tr>
+      const dec=ovr0[item.id]===true?'true':ovr0[item.id]===false?'false':'';
+      filas+=`<tr class="rev-item" data-item="${item.id}">
         <td>${esc(item.label)}</td>
         <td class="rev-resp">${formatRespuesta(item, ans[item.id])}</td>
         <td class="rev-resp">${formatCorrecta(item)}</td>
-        <td>${auto.pending?'<span class="pending-badge">Revisión manual</span>':`<span class="${auto.correct?'rev-ok':'rev-bad'}">${auto.correct?'✓ correcta':'✗ incorrecta'}</span>`}${auto.unanswered?' <small>(sin responder)</small>':''}${auto.partial?` <small>(${auto.partial})</small>`:''}</td>
+        <td class="rev-auto" data-item="${item.id}"></td>
         <td><select class="rev-select" data-item="${item.id}" onchange="recalcularRevision()">
           <option value="" ${dec===''?'selected':''}>Automática</option>
           <option value="true" ${dec==='true'?'selected':''}>✓ Marcar correcta</option>
@@ -2621,22 +2626,22 @@ function abrirRevision(ex){
     ? ex.evidencias.map(e=>`<a href="${esc(e.url)}" target="_blank" style="display:inline-block;padding:4px 10px;background:#fff;border-radius:4px;margin:2px;text-decoration:none;color:var(--institucional);font-size:.82rem">📄 ${esc(e.nombre)}</a>`).join('')
     : '<p style="color:var(--muted)">Sin evidencia</p>';
 
-  const finalInicial = ex.puntajeFinal != null ? ex.puntajeFinal : s.total;
+  const finalInicial = ex.puntajeFinal != null ? ex.puntajeFinal : Math.round(s.total);
 
   document.getElementById('resultsModal').innerHTML=`
     <h2>📝 Examen de ${esc(ex.nombre||'—')}</h2>
     <div class="sub">Matrícula: <strong>${esc(ex.matricula||'—')}</strong> · Grupo: ${esc(ex.grupo||'—')} · Estado: ${etiquetaEstado(ex.estado)}</div>
 
     <div class="score-display">
-      <div>Calificación calculada: <span class="big-score" id="revCalc">${s.total}</span><span class="max-score">/100</span></div>
-      <div class="status">Se recalcula al cambiar cualquier decisión por ítem o puntaje por ejercicio. Si borras un puntaje de ejercicio, vuelve al automático.</div>
+      <div>Calificación calculada: <span class="big-score" id="revCalc">${fmt(s.total)}</span><span class="max-score">/100</span></div>
+      <div class="status">Cambia al decidir un ítem o al escribir un puntaje. Si borras un puntaje de ejercicio, vuelve al automático.</div>
     </div>
 
     <div class="results-section">
       <h3>Respuestas por ítem y puntaje por ejercicio</h3>
       <div style="overflow-x:auto">
         <table class="rev-table">
-          <thead><tr><th>Ítem</th><th>Respuesta del alumno</th><th>Respuesta correcta</th><th>Resultado automático</th><th>Tu decisión / puntaje</th></tr></thead>
+          <thead><tr><th>Ítem</th><th>Respuesta del alumno</th><th>Respuesta correcta</th><th>Resultado</th><th>Tu decisión / puntaje</th></tr></thead>
           <tbody>${filas}</tbody>
         </table>
       </div>
@@ -2663,10 +2668,11 @@ function abrirRevision(ex){
     </div>`;
 
   document.getElementById('resultsOverlay').classList.add('show');
+  recalcularRevision();
   if(window.MathJax&&MathJax.typesetPromise) MathJax.typesetPromise([document.getElementById('resultsModal')]).catch(()=>{});
 }
 
-/* Lee las decisiones del docente por ítem en la revisión abierta. */
+/* Decisiones por ítem (true/false) */
 function leerAjustesRevision(){
   const ovr={};
   document.querySelectorAll('#resultsModal .rev-select').forEach(sel=>{
@@ -2676,7 +2682,7 @@ function leerAjustesRevision(){
   return ovr;
 }
 
-/* Lee solo los puntajes de ejercicio escritos a mano. Acepta punto o coma. */
+/* Puntajes de ejercicio escritos a mano. Acepta punto o coma. */
 function leerAjustesEjercicio(){
   const ej={};
   document.querySelectorAll('#resultsModal .rev-ej-score').forEach(inp=>{
@@ -2688,33 +2694,72 @@ function leerAjustesEjercicio(){
   return ej;
 }
 
-/* Al escribir: marca como manual si hay un número válido; si queda vacío, vuelve al automático. */
+function validarPuntajesEjercicio(ej){
+  for(const ex of EXAM.exercises){
+    const v=ej[ex.id];
+    if(v!=null && (v<0 || v>ex.points)){
+      toast(`El puntaje del ejercicio ${ex.id} debe estar entre 0 y ${ex.points} (hasta dos decimales)`,'error');
+      return false;
+    }
+  }
+  return true;
+}
+
+/* Al escribir: si hay número válido es manual; si queda vacío, vuelve al automático. */
 function onEjInput(inp){
   const raw=String(inp.value).trim().replace(',','.');
   inp.dataset.manual=(raw!=='' && !isNaN(parseFloat(raw))) ? '1' : '';
   recalcularRevision();
 }
 
-/* Recalcula todo. No sobrescribe el campo que el docente está editando. */
+/* Recalcula todo: colores por ítem, puntajes, total y calificación final. */
 function recalcularRevision(){
   if(!REV) return;
   const ovr=leerAjustesRevision();
   const ej=leerAjustesEjercicio();
   const s=evaluateExam(REV.ans, ovr, ej);
-  REV.ovr=ovr; REV.ej=ej; REV.s=s;
 
+  /* Estado visual de cada ítem según la decisión efectiva */
+  EXAM.exercises.forEach(e=>e.items.forEach(item=>{
+    const r=evaluateItem(item, REV.ans, ovr);
+    const estado = r.pending ? 'pend' : (r.correct ? 'ok' : 'bad');
+    const texto  = r.pending ? '⏳ Revisión manual'
+                 : (r.correct ? '✓ correcta' : '✗ incorrecta') + (r.unanswered ? ' (sin responder)' : '');
+
+    const row=document.querySelector(`#resultsModal .rev-item[data-item="${item.id}"]`);
+    const td =document.querySelector(`#resultsModal .rev-auto[data-item="${item.id}"]`);
+    const sel=document.querySelector(`#resultsModal .rev-select[data-item="${item.id}"]`);
+
+    if(row){
+      row.classList.remove('rev-row-ok','rev-row-bad','rev-row-pend');
+      row.classList.add('rev-row-'+estado);
+    }
+    if(td){
+      td.textContent=texto;
+      td.className='rev-auto rev-'+estado;
+    }
+    if(sel){
+      sel.className='rev-select rev-sel-'+estado;
+    }
+  }));
+
+  /* Puntajes por ejercicio */
   s.perExercise.forEach(p=>{
     const inp=document.querySelector(`#resultsModal .rev-ej-score[data-ej="${p.id}"]`);
     const aut=document.querySelector(`#resultsModal .rev-ej-auto[data-ej="${p.id}"]`);
-    if(aut) aut.textContent=p.automatico;
-    if(inp && inp.dataset.manual!=='1' && document.activeElement!==inp) inp.value=p.earned;
+    if(aut) aut.textContent=fmt(p.automatico);
+    if(inp && inp.dataset.manual!=='1' && document.activeElement!==inp) inp.value=fmt(p.earned);
   });
 
+  /* Totales */
   const calc=document.getElementById('revCalc');
-  if(calc) calc.textContent=s.total;
+  if(calc) calc.textContent=fmt(s.total);
   const f=document.getElementById('revFinal');
-  if(f && f.dataset.manual!=='1') f.value=s.total;
+  if(f && f.dataset.manual!=='1') f.value=Math.round(s.total);
+
+  REV.ovr=ovr; REV.ej=ej; REV.s=s;
 }
+
 function sincronizarFinal(){
   const f=document.getElementById('revFinal');
   if(!f) return;
