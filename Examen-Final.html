@@ -2630,7 +2630,7 @@ function abrirRevision(ex){
           <option value="true" ${dec==='true'?'selected':''}>✓ Marcar correcta</option>
           <option value="false" ${dec==='false'?'selected':''}>✗ Marcar incorrecta</option>
         </select></td>
-        <td><textarea class="rev-item-com" data-item="${item.id}" rows="2" style="width:200px;font-size:.8rem;padding:4px">${esc(com0[item.id]||'')}</textarea></td>
+<td><textarea class="rev-item-com" data-item="${item.id}" rows="2" style="width:200px;font-size:.8rem;padding:4px" onblur="guardarComentarioItem('${ex.id}','${item.id}',this.value)">${esc(com0[item.id]||'')}</textarea></td>
       </tr>`;
     });
   });
@@ -2708,6 +2708,28 @@ function leerAjustesEjercicio(){
 }
 
 /* Comentarios por ítem */
+/* Guarda un comentario de ítem al salir del cuadro de texto */
+async function guardarComentarioItem(examId, itemId, texto){
+  if(!FIREBASE_ENABLED) return;
+  const v=String(texto||'').trim();
+  try{
+    await FB.db.collection(examConfig.collection).doc(examId).update({
+      [`comentariosItems.${itemId}`]: v===''
+        ? firebase.firestore.FieldValue.delete()
+        : v
+    });
+    /* Actualiza la copia local para que al reabrir aparezca el texto */
+    const ex=allStudentExams.find(e=>e.id===examId);
+    if(ex){
+      ex.comentariosItems=ex.comentariosItems||{};
+      if(v==='') delete ex.comentariosItems[itemId]; else ex.comentariosItems[itemId]=v;
+    }
+    toast('💬 Comentario guardado','success');
+  }catch(e){
+    console.error('[guardarComentarioItem]', e);
+    toast('No se pudo guardar el comentario: '+e.message,'error');
+  }
+}     
 function leerComentariosItems(){
   const com={};
   document.querySelectorAll('#resultsModal .rev-item-com').forEach(t=>{
@@ -2881,12 +2903,17 @@ async function autorizarRegistro(examId){
 }
 
 async function rechazarRegistro(examId){
-  if(!FIREBASE_ENABLED){toast('Modo demo','warning');return}
+  if(!FIREBASE_ENABLED){ toast('Modo demo','warning'); return; }
   if(!confirm('¿Rechazar este examen? El alumno verá que no fue aceptado.')) return;
   const comentarios=document.getElementById('revComments')?.value||'';
   try{
-    await FB.db.collection(examConfig.collection).doc(examId)
-      .update({estado:"rechazado", comentarios});
+    await FB.db.collection(examConfig.collection).doc(examId).update({
+      ...limpiarParaFirestore({
+        estado: "rechazado",
+        comentarios,
+        comentariosItems: leerComentariosItems()
+      })
+    });
     toast('Examen rechazado','warning');
     closeResults();
   }catch(e){
