@@ -2577,6 +2577,7 @@ function reviewStudent(examId){
 }
 
 /* Formato: sin decimales si es entero, dos cifras si no */
+/* Formato: sin decimales si es entero, dos cifras si no */
 function fmt(n){
   const v=Math.round(Number(n)*100)/100;
   return Number.isInteger(v)?String(v):v.toFixed(2);
@@ -2586,6 +2587,7 @@ function abrirRevision(ex){
   const ans=ex.respuestas||{};
   const ovr0=ex.ajustesDocente||{};
   const ej0=ex.ajustesEjercicio||{};
+  const com0=ex.comentariosItems||{};
   const s=evaluateExam(ans,ovr0,ej0);
   REV={examId:ex.id, ans};
 
@@ -2605,6 +2607,7 @@ function abrirRevision(ex){
         </div>
         <div style="font-size:.72rem;color:var(--muted)">Automático: <span class="rev-ej-auto" data-ej="${e.id}">${fmt(pe.automatico)}</span></div>
       </td>
+      <td></td>
     </tr>`;
     e.items.forEach(item=>{
       const dec=ovr0[item.id]===true?'true':ovr0[item.id]===false?'false':'';
@@ -2618,6 +2621,7 @@ function abrirRevision(ex){
           <option value="true" ${dec==='true'?'selected':''}>✓ Marcar correcta</option>
           <option value="false" ${dec==='false'?'selected':''}>✗ Marcar incorrecta</option>
         </select></td>
+        <td><textarea class="rev-item-com" data-item="${item.id}" rows="2" style="width:200px;font-size:.8rem;padding:4px">${esc(com0[item.id]||'')}</textarea></td>
       </tr>`;
     });
   });
@@ -2641,7 +2645,7 @@ function abrirRevision(ex){
       <h3>Respuestas por ítem y puntaje por ejercicio</h3>
       <div style="overflow-x:auto">
         <table class="rev-table">
-          <thead><tr><th>Ítem</th><th>Respuesta del alumno</th><th>Respuesta correcta</th><th>Resultado</th><th>Tu decisión / puntaje</th></tr></thead>
+          <thead><tr><th>Ítem</th><th>Respuesta del alumno</th><th>Respuesta correcta</th><th>Resultado</th><th>Tu decisión / puntaje</th><th>Comentarios</th></tr></thead>
           <tbody>${filas}</tbody>
         </table>
       </div>
@@ -2651,11 +2655,11 @@ function abrirRevision(ex){
       <h3>Calificación final</h3>
       <div class="config-row">
         <label>Calificación final (0–100):</label>
-        <input type="number" id="revFinal" min="0" max="100" step="1" value="${finalInicial}" style="width:110px" oninput="this.dataset.manual='1'">
+<input type="number" id="revFinal" min="0" max="100" step="1" value="${Math.round(finalInicial)}" data-manual="${ex.puntajeFinal!=null?'1':''}" style="width:110px" oninput="marcarFinalManual()">
         <button class="btn btn-sm btn-outline" onclick="sincronizarFinal()">↺ Usar calculada</button>
       </div>
-      <label style="font-size:.85rem;font-weight:500">Comentarios para el alumno</label>
-      <textarea id="revComments" class="rev-textarea" placeholder="Retroalimentación para el alumno...">${esc(ex.comentarios||'')}</textarea>
+      <label style="font-size:.85rem;font-weight:500">Comentarios generales para el alumno</label>
+      <textarea id="revComments" class="rev-textarea" placeholder="Retroalimentación general...">${esc(ex.comentarios||'')}</textarea>
     </div>
 
     <div class="results-section"><h3>📎 Evidencia (Drive)</h3>${evidencia}</div>
@@ -2694,6 +2698,16 @@ function leerAjustesEjercicio(){
   return ej;
 }
 
+/* Comentarios por ítem */
+function leerComentariosItems(){
+  const com={};
+  document.querySelectorAll('#resultsModal .rev-item-com').forEach(t=>{
+    const v=t.value.trim();
+    if(v) com[t.dataset.item]=v;
+  });
+  return com;
+}
+
 function validarPuntajesEjercicio(ej){
   for(const ex of EXAM.exercises){
     const v=ej[ex.id];
@@ -2712,14 +2726,14 @@ function onEjInput(inp){
   recalcularRevision();
 }
 
-/* Recalcula todo: colores por ítem, puntajes, total y calificación final. */
+/* Recalcula colores por ítem, puntajes, total y calificación final. */
+/* Recalcula colores por ítem, puntajes, total y calificación final. */
 function recalcularRevision(){
   if(!REV) return;
   const ovr=leerAjustesRevision();
   const ej=leerAjustesEjercicio();
   const s=evaluateExam(REV.ans, ovr, ej);
 
-  /* Estado visual de cada ítem según la decisión efectiva */
   EXAM.exercises.forEach(e=>e.items.forEach(item=>{
     const r=evaluateItem(item, REV.ans, ovr);
     const estado = r.pending ? 'pend' : (r.correct ? 'ok' : 'bad');
@@ -2743,7 +2757,6 @@ function recalcularRevision(){
     }
   }));
 
-  /* Puntajes por ejercicio */
   s.perExercise.forEach(p=>{
     const inp=document.querySelector(`#resultsModal .rev-ej-score[data-ej="${p.id}"]`);
     const aut=document.querySelector(`#resultsModal .rev-ej-auto[data-ej="${p.id}"]`);
@@ -2751,13 +2764,30 @@ function recalcularRevision(){
     if(inp && inp.dataset.manual!=='1' && document.activeElement!==inp) inp.value=fmt(p.earned);
   });
 
-  /* Totales */
   const calc=document.getElementById('revCalc');
   if(calc) calc.textContent=fmt(s.total);
+
+  /* La final sigue a la calculada mientras el docente no la haya escrito a mano */
   const f=document.getElementById('revFinal');
   if(f && f.dataset.manual!=='1') f.value=Math.round(s.total);
 
   REV.ovr=ovr; REV.ej=ej; REV.s=s;
+}
+
+/* El docente escribió la calificación final: deja de seguir a la calculada */
+function marcarFinalManual(){
+  const f=document.getElementById('revFinal');
+  if(f) f.dataset.manual='1';
+}
+
+/* Botón «Usar calculada»: vuelve a tomar el total calculado */
+function sincronizarFinal(){
+  const f=document.getElementById('revFinal');
+  if(!f || !REV) return;
+  const s=evaluateExam(REV.ans, leerAjustesRevision(), leerAjustesEjercicio());
+  f.dataset.manual='';
+  f.value=Math.round(s.total);
+  recalcularRevision();
 }
 
 function sincronizarFinal(){
@@ -2782,6 +2812,7 @@ async function guardarAjustes(examId){
       ...limpiarParaFirestore({
         ajustesDocente: ovr,
         ajustesEjercicio: ej,
+        comentariosItems: leerComentariosItems(),
         puntajeAuto: s.total,
         detalleEjercicios: s.perExercise,
         pendientesManual: s.pendingCount,
@@ -2824,6 +2855,7 @@ async function autorizarRegistro(examId){
         pendientesManual: s.pendingCount,
         ajustesDocente: ovr,
         ajustesEjercicio: ej,
+        comentariosItems: leerComentariosItems(),
         comentarios,
         autorizadoPor: "Dr. J. Adrián Cerda R."
       }),
