@@ -2592,9 +2592,9 @@ function abrirRevision(ex){
       <td>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
           <span style="font-size:.8rem">Puntaje:</span>
-          <input type="number" class="rev-ej-score" data-ej="${e.id}" data-max="${e.points}"
-            data-manual="${manual?'1':''}" min="0" max="${e.points}" step="0.01"
-            value="${pe.earned}" oninput="onEjInput(this)">
+          <input type="text" inputmode="decimal" class="rev-ej-score" data-ej="${e.id}" data-max="${e.points}"
+            data-manual="${manual?'1':''}"
+            value="${pe.earned}" oninput="onEjInput(this)" onblur="recalcularRevision()">
           <span style="font-size:.8rem">/ ${e.points}</span>
         </div>
         <div style="font-size:.72rem;color:var(--muted)">Automático: <span class="rev-ej-auto" data-ej="${e.id}">${pe.automatico}</span></div>
@@ -2676,37 +2676,26 @@ function leerAjustesRevision(){
   return ovr;
 }
 
-/* Lee solo los puntajes de ejercicio escritos a mano por el docente. */
+/* Lee solo los puntajes de ejercicio escritos a mano. Acepta punto o coma. */
 function leerAjustesEjercicio(){
   const ej={};
   document.querySelectorAll('#resultsModal .rev-ej-score').forEach(inp=>{
     if(inp.dataset.manual==='1'){
-            const v=parseFloat(String(inp.value).replace(',','.'));
+      const v=parseFloat(String(inp.value).trim().replace(',','.'));
       if(!isNaN(v)) ej[inp.dataset.ej]=Math.round(v*100)/100;
     }
   });
   return ej;
 }
 
-/* Valida que cada puntaje de ejercicio esté entre 0 y su máximo. */
-function validarPuntajesEjercicio(ej){
-  for(const ex of EXAM.exercises){
-    const v=ej[ex.id];
-    if(v!=null && (v<0 || v>ex.points)){
-      toast(`El puntaje del ejercicio ${ex.id} debe estar entre 0 y ${ex.points} (hasta dos decimales)`,'error');
-      return false;
-    }
-  }
-  return true;
-}
-
-/* Al escribir en un puntaje de ejercicio: marca como manual (o automático si quedó vacío) y recalcula. */
+/* Al escribir: marca como manual si hay un número válido; si queda vacío, vuelve al automático. */
 function onEjInput(inp){
-  inp.dataset.manual = inp.value.trim()==='' ? '' : '1';
+  const raw=String(inp.value).trim().replace(',','.');
+  inp.dataset.manual=(raw!=='' && !isNaN(parseFloat(raw))) ? '1' : '';
   recalcularRevision();
 }
 
-/* Recalcula en vivo al cambiar una decisión. Si la calificación final no fue editada a mano, la sigue. */
+/* Recalcula todo. No sobrescribe el campo que el docente está editando. */
 function recalcularRevision(){
   if(!REV) return;
   const ovr=leerAjustesRevision();
@@ -2718,7 +2707,7 @@ function recalcularRevision(){
     const inp=document.querySelector(`#resultsModal .rev-ej-score[data-ej="${p.id}"]`);
     const aut=document.querySelector(`#resultsModal .rev-ej-auto[data-ej="${p.id}"]`);
     if(aut) aut.textContent=p.automatico;
-    if(inp && inp.dataset.manual!=='1') inp.value=p.earned;
+    if(inp && inp.dataset.manual!=='1' && document.activeElement!==inp) inp.value=p.earned;
   });
 
   const calc=document.getElementById('revCalc');
