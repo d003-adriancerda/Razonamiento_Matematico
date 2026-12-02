@@ -2593,7 +2593,7 @@ function abrirRevision(ex){
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
           <span style="font-size:.8rem">Puntaje:</span>
           <input type="number" class="rev-ej-score" data-ej="${e.id}" data-max="${e.points}"
-            data-manual="${manual?'1':''}" min="0" max="${e.points}" step="1"
+            data-manual="${manual?'1':''}" min="0" max="${e.points}" step="0.01"
             value="${pe.earned}" oninput="onEjInput(this)">
           <span style="font-size:.8rem">/ ${e.points}</span>
         </div>
@@ -2681,8 +2681,8 @@ function leerAjustesEjercicio(){
   const ej={};
   document.querySelectorAll('#resultsModal .rev-ej-score').forEach(inp=>{
     if(inp.dataset.manual==='1'){
-      const v=parseInt(inp.value,10);
-      if(!isNaN(v)) ej[inp.dataset.ej]=v;
+            const v=parseFloat(String(inp.value).replace(',','.'));
+      if(!isNaN(v)) ej[inp.dataset.ej]=Math.round(v*100)/100;
     }
   });
   return ej;
@@ -2693,7 +2693,7 @@ function validarPuntajesEjercicio(ej){
   for(const ex of EXAM.exercises){
     const v=ej[ex.id];
     if(v!=null && (v<0 || v>ex.points)){
-      toast(`El puntaje del ejercicio ${ex.id} debe estar entre 0 y ${ex.points}`,'error');
+      toast(`El puntaje del ejercicio ${ex.id} debe estar entre 0 y ${ex.points} (hasta dos decimales)`,'error');
       return false;
     }
   }
