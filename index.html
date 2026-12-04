@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruta de Recuperación · Razonamiento Lógico-Matemático</title>
+  <style>
+    :root{--ink:#172033;--muted:#64748b;--primary:#2563eb;--primary2:#1e40af;--paper:#fff;--bg:#eef4ff;--line:#dbe4f0;--ok:#15803d;--warn:#a16207}
+    *{box-sizing:border-box} body{margin:0;font-family:Segoe UI,system-ui,-apple-system,sans-serif;color:var(--ink);background:linear-gradient(135deg,#eff6ff,#f8fafc)}
+    header{background:linear-gradient(120deg,#172554,#2563eb);color:white;padding:38px 20px 66px} header .wrap{max-width:1100px;margin:auto}
+    h1{margin:0;font-size:clamp(28px,5vw,44px)} header p{max-width:760px;line-height:1.65;color:#dbeafe}
+    main{max-width:1100px;margin:-38px auto 50px;padding:0 16px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 12px 30px rgba(30,64,175,.10)}
+    .identity{display:grid;grid-template-columns:1fr auto;gap:16px;align-end;margin-bottom:20px}.identity label{display:block;font-weight:700;margin-bottom:7px}.identity input{width:min(520px,100%);padding:12px;border:1px solid #bac7d8;border-radius:9px;font:inherit}
+    .progress-line{height:12px;background:#e8eef6;border-radius:20px;overflow:hidden}.progress-line div{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#22c55e);transition:.35s}.progress-meta{display:flex;justify-content:space-between;margin-top:8px;color:var(--muted);font-size:.92rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:20px}.card{position:relative;border:1px solid var(--line);border-radius:14px;padding:18px;background:white;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(37,99,235,.10)}
+    .number{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#dbeafe;color:#1e40af;font-weight:800}.card.done{border-color:#86efac;background:#f0fdf4}.card.done .number{background:#dcfce7;color:var(--ok)}
+    .card h2{font-size:1.12rem;margin:12px 0 7px}.card p{min-height:54px;color:var(--muted);line-height:1.5;font-size:.94rem}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:8px;padding:10px 12px;text-decoration:none;font-weight:700;font-size:.9rem;cursor:pointer}.open{background:var(--primary);color:white}.done-btn{background:#e8eef6;color:var(--ink)}.done-btn.active{background:#dcfce7;color:var(--ok)}
+    .evidence{margin-top:20px}.evidence h2{margin-top:0}.evidence textarea{width:100%;min-height:120px;padding:12px;border:1px solid #bac7d8;border-radius:10px;resize:vertical;font:inherit}.evidence .small{color:var(--muted);font-size:.88rem}.reset{background:#fee2e2;color:#991b1b;margin-top:12px}
+    footer{text-align:center;color:var(--muted);padding:24px} @media(max-width:650px){header{padding-top:28px}.identity{grid-template-columns:1fr}.card p{min-height:0}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><h1>Ruta de recuperación</h1><p>Razonamiento lógico-matemático · Actividad 1 · Completa las 11 sesiones, registra la evidencia de cada logro y conserva tu avance.</p></div></header>
+<main>
+  <section class="panel">
+    <div class="identity"><div><label for="student">Nombre del estudiante</label><input id="student" type="text" placeholder="Escribe tu nombre completo" autocomplete="name"></div><button class="btn reset" id="reset" type="button">Reiniciar progreso</button></div>
+    <div class="progress-line" aria-label="Progreso"><div id="bar"></div></div><div class="progress-meta"><span id="count">0 de 11 sesiones completadas</span><span id="percent">0%</span></div>
+  </section>
+
+  <section class="grid" id="sessions" aria-label="Sesiones de recuperación"></section>
+
+  <section class="panel evidence">
+    <h2>Carpeta de evidencia</h2>
+    <p class="small">Describe qué aprendiste, qué actividad completaste y qué duda resolviste en cada sesión. Esta información se guarda únicamente en este navegador.</p>
+    <textarea id="evidence" placeholder="Ejemplo: En la sesión 1 identifiqué premisas y conclusiones...&#10;En la sesión 4 resolví problemas de porcentajes..."></textarea>
+  </section>
+</main>
+<footer>Curso de Razonamiento lógico-matemático · Evidencia de dominio por sesiones</footer>
+
+<script>
+const sessions=[
+ [1,"Anatomía del discurso","Identifica premisas, conclusiones, contexto y argumentos relacionados con tecnología y sociedad."],
+ [2,"Indicadores, verdad y validez","Distingue verdad, validez y solidez, y reconoce indicadores lógicos básicos."],
+ [3,"Deducción, inducción y falacias","Clasifica razonamientos deductivos e inductivos y detecta falacias frecuentes."],
+ [4,"Proporcionalidad y porcentajes","Resuelve porcentajes, razones, proporciones y problemas con regla de tres."],
+ [5,"Álgebra, funciones y modelado","Evalúa expresiones, despeja ecuaciones y modela situaciones mediante funciones."],
+ [7,"Lógica categórica y conjuntos","Trabaja proposiciones categóricas, cuadrados de oposición y operaciones de conjuntos."],
+ [8,"Silogismos categóricos","Aplica las reglas de validez, diagramas de Venn y falacias formales."],
+ [9,"Lógica proposicional","Realiza traducciones, tablas de verdad y clasifica tautologías y contingencias."],
+ [10,"Deducción natural","Construye demostraciones formales con reglas de inferencia y reemplazo."],
+ [11,"Proyecto integrador","Integra argumentación, conjuntos, lógica proposicional y razonamiento cuantitativo."],
+ [6,"Equivalencias y precisión numérica","Demuestra dominio de relaciones matemáticas, equivalencias y resolución con procedimiento."]
+];
+const key="rutaRecuperacionRLM";
+let state={name:"",completed:{},evidence:""};
+try{const saved=JSON.parse(localStorage.getItem(key)||"null");if(saved)state={name:saved.name||"",completed:saved.completed||{},evidence:saved.evidence||""}}catch(e){}
+const grid=document.getElementById("sessions"),student=document.getElementById("student"),evidence=document.getElementById("evidence");
+student.value=state.name;evidence.value=state.evidence;
+function save(){state.name=student.value.trim();state.evidence=evidence.value;localStorage.setItem(key,JSON.stringify(state);}
+function update(){const done=Object.values(state.completed).filter(Boolean).length;document.getElementById("count").textContent=done+" de 11 sesiones completadas";document.getElementById("percent").textContent=Math.round(done/11*100)+"%";document.getElementById("bar").style.width=Math.round(done/11*100)+"%";}
+function render(){grid.innerHTML="";sessions.forEach(([n,title,text])=>{const card=document.createElement("article");card.className="card"+(state.completed[n]?" done":"");const file=`Actividad_1_sesion_${n}_RLM.html`;card.innerHTML=`<span class="number">${n}</span><h2>Sesión ${n}: ${title}</h2><p>${text}</p><div class="actions"><a class="btn open" href="${file}">Abrir sesión</a><button class="btn done-btn ${state.completed[n]?"active":""}" type="button">${state.completed[n]?"✓ Completada":"Marcar completada"}</button></div>`;card.querySelector("button").addEventListener("click",()=>{state.completed[n]=!state.completed[n];save();render();update();});grid.appendChild(card);});update();}
+student.addEventListener("input",save);evidence.addEventListener("input",save);document.getElementById("reset").addEventListener("click",()=>{if(confirm("¿Deseas borrar el nombre, las sesiones completadas y la evidencia guardada?")){state={name:"",completed:{},evidence:""};localStorage.removeItem(key);student.value="";evidence.value="";render();}});render();
+</script>
+</body>
+</html>
