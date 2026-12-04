@@ -3,78 +3,637 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ruta de recuperación de las once sesiones de Actividad 1 de Razonamiento Lógico-Matemático, con evaluaciones y reporte imprimible.">
-  <title>Ruta de recuperación | Razonamiento Lógico-Matemático</title>
+  <meta name="description" content="Ruta de recuperación de las once sesiones de Razonamiento Lógico-Matemático, con actividades integradas, evaluaciones y boleta imprimible.">
+  <title>Ruta de recuperación · Razonamiento lógico-matemático</title>
   <style>
-    :root{--ink:#172033;--muted:#617089;--primary:#2457d6;--deep:#172554;--paper:#fff;--bg:#f2f6fc;--line:#dce4ef;--ok:#167847;--okbg:#eaf8ef;--gold:#a76709;--goldbg:#fff6df;--shadow:0 12px 32px rgba(23,37,84,.09)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button,a{ -webkit-tap-highlight-color:transparent }
-    .hero{background:linear-gradient(125deg,#14234c,#2457d6);color:#fff;padding:34px 20px 70px}.wrap{max-width:1120px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.78rem;font-weight:800;color:#bfdbfe}.hero h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.08;margin:.45rem 0}.hero p{max-width:790px;color:#e3edff;margin:.7rem 0 0}.hero-tag{display:inline-block;margin-top:18px;border:1px solid #ffffff50;border-radius:99px;padding:6px 12px;font-size:.88rem}
-    main{max-width:1120px;margin:-38px auto 50px;padding:0 16px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}.start-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}.field label{display:block;font-weight:750;margin-bottom:6px}.field input{width:100%;max-width:560px;border:1px solid #c5d0df;border-radius:9px;padding:11px 12px}.field input:focus,textarea:focus{outline:3px solid #bfdbfe;border-color:var(--primary)}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:9px;padding:10px 15px;font-weight:750;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}.btn:hover:not(:disabled){transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:not-allowed}.primary{background:var(--primary);color:white}.secondary{background:#eaf0fa;color:var(--ink)}.success{background:var(--okbg);color:var(--ok)}.danger{background:#feecec;color:#9e2525}.small{font-size:.88rem;color:var(--muted)}
-    .progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:20px 0 8px;font-weight:700}.progress{height:12px;background:#e8edf5;border-radius:99px;overflow:hidden}.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#22c55e);transition:width .3s}.summary{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.chip{background:#f1f5f9;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:.88rem}.chip strong{color:var(--primary)}
-    .route-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 0 4px}.route-title h2{margin:0}.route-title p{margin:0;color:var(--muted);font-size:.9rem}.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px;margin-top:14px}.session-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 4px 14px #1725540a}.session-card.completed{border-color:#86d3a0;background:#f5fff7}.session-card.current{border-color:#7ba4ff;box-shadow:0 0 0 3px #dce8ff}.card-top{display:flex;align-items:center;gap:10px}.session-number{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:50%;background:#e5edff;color:#1e40af;font-weight:850}.completed .session-number{background:#dcfce7;color:var(--ok)}.session-card h3{margin:0;font-size:1.02rem;line-height:1.3}.session-card p{color:var(--muted);font-size:.9rem;min-height:62px;margin:12px 0}.card-meta{font-size:.84rem;margin:0 0 10px;color:var(--muted)}.card-actions{display:flex;gap:8px;flex-wrap:wrap}.card-actions .btn{font-size:.86rem;padding:8px 11px}
-    .route-note{border-left:4px solid #60a5fa;background:#eff6ff;padding:12px 14px;border-radius:8px;margin-top:14px;color:#23406f}
-    #workspace[hidden]{display:none}.workspace-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}.workspace-head h2{margin:0}.session-progress{font-size:.9rem;color:var(--muted)}.lesson-box{background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}.lesson-box h3{margin:0 0 6px}.lesson-box p{margin:.35rem 0}.lesson-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.question{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;background:#fff}.question h3{font-size:1rem;margin:0 0 10px}.option{display:flex;align-items:flex-start;gap:9px;padding:8px 9px;border-radius:8px;cursor:pointer}.option:hover{background:#f3f6fc}.option input{margin-top:5px;accent-color:var(--primary)}.feedback{display:none;margin-top:10px;border-radius:8px;padding:10px 12px}.feedback.show{display:block}.feedback.good{background:var(--okbg);color:#14532d}.feedback.try{background:var(--goldbg);color:#713f12}.evidence{width:100%;min-height:95px;border:1px solid #c5d0df;border-radius:10px;padding:11px;resize:vertical}.assessment-actions{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:16px}.grade-box{display:none;margin-top:16px;background:var(--okbg);border:1px solid #9edab0;border-radius:12px;padding:16px}.grade-box.show{display:block}.grade-number{font-size:1.65rem;font-weight:850;color:var(--ok)}
-    .report{margin-top:20px}.report h2{margin-top:0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{background:#f5f7fb}.final-grade{font-size:1.25rem;font-weight:850;color:var(--primary)}footer{text-align:center;color:var(--muted);padding:24px}
-    @media(max-width:640px){.hero{padding-top:27px}.start-row{grid-template-columns:1fr}.start-row .btn{width:100%}.route-title{display:block}.route-title p{margin-top:5px}.panel{padding:17px}}
-    @media print{body{background:#fff;font-size:11pt}.hero{background:#fff!important;color:#111;padding:0 0 14px}.hero p,.eyebrow,.hero-tag{color:#333}.hero-tag{border-color:#999}main{max-width:none;margin:0;padding:0}.panel,.session-card{box-shadow:none}.no-print,button,.lesson-box,.question,.route,.route-title,.route-note,#workspace{display:none!important}.report{display:block!important}.report table{font-size:10pt}.report h2{margin-top:0}footer{padding:12px 0}}
+    :root {
+      --ink: #172033;
+      --muted: #65758a;
+      --primary: #2457d6;
+      --paper: #fff;
+      --bg: #eef4fb;
+      --line: #d9e2ef;
+      --ok: #167447;
+      --ok-bg: #eaf8ef;
+      --warn-bg: #fff5d9;
+      --shadow: 0 12px 32px rgba(23, 37, 84, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    button, input, textarea { font: inherit; }
+
+    .hero {
+      color: #fff;
+      padding: 34px 20px 76px;
+      background: linear-gradient(125deg, #172554, #2457d6);
+    }
+
+    .wrap { max-width: 1120px; margin: auto; }
+
+    .hero h1 {
+      margin: .35rem 0;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.1;
+    }
+
+    .hero p { max-width: 780px; color: #e3edff; }
+
+    .eyebrow {
+      color: #bfdbfe;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: -42px auto 50px;
+      padding: 0 16px;
+    }
+
+    .panel {
+      margin-bottom: 18px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .start-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 750;
+    }
+
+    .field input, .evidence {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #bdc9d8;
+      border-radius: 9px;
+    }
+
+    .field input:focus, .evidence:focus {
+      outline: 3px solid #bfdbfe;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 9px;
+      font-weight: 750;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn:disabled { opacity: .48; cursor: not-allowed; }
+    .primary { color: #fff; background: var(--primary); }
+    .secondary { color: var(--ink); background: #edf2fa; }
+    .small { color: var(--muted); font-size: .88rem; }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      margin: 18px 0 8px;
+      font-weight: 750;
+    }
+
+    .progress {
+      height: 12px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #e7edf5;
+    }
+
+    .progress span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #2457d6, #22a867);
+      transition: width .3s;
+    }
+
+    .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    .chip {
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: #f6f8fb;
+      font-size: .86rem;
+    }
+
+    .route-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+    }
+
+    .route-title h2 { margin: 0; }
+
+    .route {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .card.completed { border-color: #88cea0; background: #f4fff7; }
+    .card.current { box-shadow: 0 0 0 3px #dce7ff; }
+
+    .card-top { display: flex; align-items: center; gap: 10px; }
+
+    .number {
+      display: grid;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 50%;
+      color: #1e40af;
+      background: #e7edff;
+      font-weight: 850;
+    }
+
+    .completed .number { color: var(--ok); background: #dcfce7; }
+    .card h3 { margin: 0; font-size: 1.02rem; }
+    .card p { min-height: 58px; color: var(--muted); font-size: .9rem; }
+    .card-meta { margin-bottom: 10px; color: var(--muted); font-size: .84rem; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .card-actions .btn { padding: 8px 10px; font-size: .86rem; }
+
+    #workspace[hidden] { display: none; }
+
+    .workspace-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 12px;
+    }
+
+    .workspace-head h2 { margin: 0; }
+
+    .lesson-box {
+      margin: 16px 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #f8faff;
+    }
+
+    .lesson-box h3 { margin: 0 0 7px; }
+
+    .activity-frame {
+      width: 100%;
+      height: 560px;
+      border: 1px solid #bcc9da;
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .activity-zone { display: none; }
+    .activity-zone.show { display: block; }
+
+    .locked {
+      padding: 18px;
+      border: 1px dashed #aab7ca;
+      border-radius: 12px;
+      background: #f7f9fc;
+      text-align: center;
+    }
+
+    .locked strong { display: block; margin-bottom: 6px; }
+
+    .study-confirmation {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 12px 0;
+      padding: 12px;
+      border-radius: 9px;
+      background: #eef5ff;
+    }
+
+    .study-confirmation input { margin-top: 5px; }
+
+    .question {
+      margin: 11px 0;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+    }
+
+    .question h3 { margin: 0 0 8px; font-size: 1rem; }
+
+    .option {
+      display: flex;
+      gap: 8px;
+      padding: 7px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .option:hover { background: #f3f6fc; }
+    .option input { margin-top: 5px; accent-color: var(--primary); }
+    .evidence { min-height: 95px; resize: vertical; }
+
+    .assessment-actions {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 9px;
+      padding: 9px;
+      border-radius: 8px;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.good { color: #14532d; background: var(--ok-bg); }
+    .feedback.try { color: #713f12; background: var(--warn-bg); }
+
+    .grade-box {
+      display: none;
+      margin-top: 14px;
+      padding: 15px;
+      border: 1px solid #9dd5ad;
+      border-radius: 11px;
+      background: var(--ok-bg);
+    }
+
+    .grade-box.show { display: block; }
+    .grade-number { color: var(--ok); font-size: 1.6rem; font-weight: 850; }
+
+    .report table { width: 100%; border-collapse: collapse; }
+    .report th, .report td { padding: 9px; border-bottom: 1px solid var(--line); text-align: left; }
+    .report th { background: #f5f7fb; }
+    .table-wrap { overflow-x: auto; }
+    .final-grade { color: var(--primary); font-size: 1.22rem; font-weight: 850; }
+    footer { padding: 24px; color: var(--muted); text-align: center; }
+
+    @media (max-width: 700px) {
+      .start-row { grid-template-columns: 1fr; }
+      .start-row .btn { width: 100%; }
+      .activity-frame { height: 480px; }
+      .workspace-head { display: block; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .hero { padding: 0 0 12px; color: #000; background: #fff !important; }
+      .hero p, .eyebrow { color: #333; }
+      .no-print, .route, .route-title, #workspace { display: none !important; }
+      main { max-width: none; margin: 0; padding: 0; }
+      .panel { box-shadow: none; }
+    }
   </style>
 </head>
 <body>
-<header class="hero"><div class="wrap"><div class="eyebrow">Razonamiento lógico-matemático · Actividad 1</div><h1>Ruta de recuperación</h1><p>Una ruta guiada para recuperar las sesiones, practicar los aprendizajes y presentar evidencias verificables. Inicia con tu nombre, avanza en orden y completa la evaluación de cada sesión.</p><span class="hero-tag">11 sesiones · seguimiento local · reporte imprimible</span></div></header>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Razonamiento lógico-matemático · Actividad 1</div>
+    <h1>Ruta de recuperación integrada</h1>
+    <p>Abre y consulta la actividad original de cada sesión. Al confirmar que revisaste el material, se habilitará su evaluación correspondiente.</p>
+  </div>
+</header>
+
 <main>
-  <section class="panel no-print" id="loginPanel" aria-labelledby="loginTitle">
-    <h2 id="loginTitle">Iniciar sesión de recuperación</h2>
-    <p class="small">Escribe tu nombre para iniciar. El avance y las notas se guardan en este navegador; no se envían a un servidor.</p>
-    <div class="start-row"><div class="field"><label for="student">Nombre completo</label><input id="student" type="text" autocomplete="name" placeholder="Ej. Ana Pérez" maxlength="100"></div><button class="btn primary" id="startBtn" type="button">Iniciar mi ruta</button></div>
+  <section class="panel no-print" id="loginPanel">
+    <h2>Iniciar recuperación</h2>
+    <p class="small">El nombre, las notas y el avance se guardan únicamente en este navegador.</p>
+    <div class="start-row">
+      <div class="field">
+        <label for="student">Nombre completo</label>
+        <input id="student" maxlength="100" placeholder="Ej. Ana Pérez" autocomplete="name">
+      </div>
+      <button class="btn primary" id="startBtn" type="button">Iniciar ruta</button>
+    </div>
     <p id="loginError" class="small" role="alert" hidden>Escribe tu nombre para comenzar.</p>
   </section>
 
-  <section class="panel" aria-labelledby="routeHeading">
-    <div class="route-title"><div><h2 id="routeHeading">Tu ruta de aprendizaje</h2><p>Selecciona una sesión para abrir su guía y evaluación.</p></div><span class="small" id="studentWelcome"></span></div>
-    <div class="progress-head"><span>Progreso total</span><span id="progressText">0 de 11 sesiones aprobadas</span></div><div class="progress" role="progressbar" aria-label="Progreso de sesiones" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0"><span id="progressBar"></span></div>
-    <div class="summary"><span class="chip">Completadas: <strong id="completedCount">0</strong>/11</span><span class="chip">Promedio actual: <strong id="average">—</strong>/10</span><span class="chip">Criterio sugerido: <strong>7/10</strong> por sesión</span></div>
-    <div class="route" id="route" aria-label="Ruta secuencial de sesiones"></div>
-    <div class="route-note"><strong>Cómo avanzar:</strong> estudia la guía de la sesión, resuelve las preguntas sin consultar las respuestas y envía la evaluación. Se considera aprobada con 7/10 o más. Puedes repetirla para mejorar tu nota.</div>
+  <section class="panel">
+    <div class="route-title">
+      <h2>Ruta de las 11 sesiones</h2>
+      <span class="small" id="welcome"></span>
+    </div>
+    <div class="progress-head">
+      <span>Progreso aprobado</span>
+      <span id="progressText">0 de 11</span>
+    </div>
+    <div class="progress" role="progressbar" aria-label="Sesiones aprobadas" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0">
+      <span id="progressBar"></span>
+    </div>
+    <div class="summary">
+      <span class="chip">Aprobadas: <strong id="approved">0</strong>/11</span>
+      <span class="chip">Promedio: <strong id="average">—</strong>/10</span>
+      <span class="chip">Criterio sugerido: <strong>7/10</strong></span>
+    </div>
+    <div class="route" id="route" aria-label="Ruta de sesiones"></div>
   </section>
 
-  <section class="panel no-print" id="workspace" hidden aria-live="polite">
-    <div class="workspace-head"><div><div class="eyebrow" style="color:#2457d6">Sesión en curso</div><h2 id="workTitle"></h2></div><span class="session-progress" id="workPosition"></span></div>
-    <div class="lesson-box"><h3>Propósito y evidencia de dominio</h3><p id="workDescription"></p><p><strong>Producto que debes explicar:</strong> <span id="workEvidence"></span></p><div class="lesson-actions"><a class="btn secondary" id="activityLink" href="#" target="_blank" rel="noopener">Abrir actividad original ↗</a><button type="button" class="btn secondary" id="printSession">Imprimir nota de esta sesión</button></div></div>
-    <form id="quizForm"><div id="questions"></div><div class="field"><label for="sessionEvidence">Evidencia / breve explicación de tu procedimiento</label><textarea class="evidence" id="sessionEvidence" placeholder="Explica el procedimiento, la regla utilizada y cómo verificaste tu respuesta."></textarea></div><div class="assessment-actions"><button class="btn secondary" id="prevBtn" type="button">← Sesión anterior</button><button class="btn primary" id="submitBtn" type="submit">Calificar evaluación</button><button class="btn primary" id="nextBtn" type="button" hidden>Siguiente sesión →</button></div></form>
-    <div class="grade-box" id="gradeBox" role="status"></div>
+  <section class="panel no-print" id="workspace" hidden>
+    <div class="workspace-head">
+      <div>
+        <div class="eyebrow" style="color:#2457d6">Sesión integrada</div>
+        <h2 id="workTitle"></h2>
+      </div>
+      <span class="small" id="workPosition"></span>
+    </div>
+
+    <div class="lesson-box">
+      <h3>Actividad original</h3>
+      <p id="workDescription"></p>
+      <p><strong>Evidencia esperada:</strong> <span id="workEvidence"></span></p>
+
+      <div class="locked" id="lockedBox">
+        <strong>Evaluación bloqueada</strong>
+        <span>Revisa la actividad original y confirma que estudiaste el material.</span>
+      </div>
+
+      <div id="activityZone" class="activity-zone">
+        <iframe class="activity-frame" id="activityFrame" title="Actividad original de la sesión" loading="lazy"></iframe>
+        <div class="study-confirmation">
+          <input type="checkbox" id="studiedCheck">
+          <label for="studiedCheck"><strong>Ya revisé la actividad original y comprendí la explicación.</strong></label>
+        </div>
+        <button class="btn primary" id="enableQuiz" type="button" disabled>Habilitar evaluación</button>
+      </div>
+    </div>
+
+    <div id="quizZone" hidden>
+      <form id="quizForm">
+        <div id="questions"></div>
+        <label for="sessionEvidence"><strong>Explicación o evidencia del procedimiento</strong></label>
+        <textarea class="evidence" id="sessionEvidence" placeholder="Describe el procedimiento, la regla utilizada y cómo verificaste tu respuesta."></textarea>
+        <div class="assessment-actions">
+          <button type="button" class="btn secondary" id="prevBtn">← Anterior</button>
+          <button type="submit" class="btn primary" id="submitBtn">Calificar evaluación</button>
+          <button type="button" class="btn primary" id="nextBtn" hidden>Siguiente sesión →</button>
+        </div>
+      </form>
+    </div>
+    <div class="grade-box" id="gradeBox"></div>
   </section>
 
-  <section class="panel report" id="report" aria-labelledby="reportHeading"><h2 id="reportHeading">Boleta de recuperación</h2><p id="reportStudent">Estudiante: No ha iniciado sesión</p><div class="table-wrap"><table><thead><tr><th>Sesión</th><th>Aprendizaje</th><th>Estado</th><th>Nota /10</th></tr></thead><tbody id="reportRows"></tbody></table></div><p class="final-grade" id="finalGrade">Nota final: pendiente (0/11 evaluaciones)</p><p class="small">La nota final es el promedio de las evaluaciones registradas. La impresión de esta boleta permite conservar un reporte local; el docente determina la validez académica de las evidencias.</p><div class="no-print"><button class="btn primary" id="printReport" type="button">Imprimir boleta / Guardar como PDF</button></div></section>
-</main><footer>Razonamiento lógico-matemático · Ruta de recuperación de Actividad 1</footer>
+  <section class="panel report">
+    <h2>Boleta de recuperación</h2>
+    <p id="reportStudent">Estudiante: no ha iniciado sesión</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Sesión</th><th>Aprendizaje</th><th>Estado</th><th>Nota</th></tr></thead>
+        <tbody id="reportRows"></tbody>
+      </table>
+    </div>
+    <p class="final-grade" id="finalGrade">Nota final: pendiente</p>
+    <div class="no-print"><button class="btn primary" id="printBtn" type="button">Imprimir / Guardar como PDF</button></div>
+  </section>
+</main>
+
+<footer>Ruta integrada de recuperación · Razonamiento lógico-matemático</footer>
+
 <script>
 'use strict';
-const sessions=[
- {n:1,title:'Anatomía del discurso',desc:'Identifica premisas, conclusión, razones e indicadores argumentativos en textos contextualizados.',evidence:'Reconstruye un argumento, separa premisas y conclusión y explica cómo se relacionan.',file:'Actividad_1_sesion_1_RLM.html',qs:[['En un argumento, ¿qué presenta normalmente una razón o premisa?',['La conclusión','Un apoyo para la conclusión','Una opinión sin relación'],1,'Las premisas ofrecen razones o evidencias que apoyan la conclusión.'],['¿Cuál suele ser el mejor primer paso para analizar un argumento?',['Identificar la conclusión y las razones','Contar las palabras','Decidir si estamos de acuerdo'],0,'Primero identifica qué se intenta defender y qué razones se ofrecen.']]},
- {n:2,title:'Indicadores, verdad y validez',desc:'Distingue la verdad de los enunciados de la validez formal de un argumento.',evidence:'Evalúa la forma de un argumento y explica por qué verdad y validez no son lo mismo.',file:'Actividad_1_sesion_2_RLM.html',qs:[['La validez de un argumento depende principalmente de…',['La opinión del lector','La relación lógica entre premisas y conclusión','La longitud del texto'],1,'La validez es una propiedad de la forma inferencial.'],['Un argumento válido es sólido cuando…',['Sus premisas son verdaderas','Su conclusión es extensa','El tema es conocido'],0,'La solidez requiere validez y premisas verdaderas.']]},
- {n:3,title:'Deducción, inducción y falacias',desc:'Clasifica razonamientos y detecta errores como generalización apresurada, falsa causa y ad hominem.',evidence:'Nombra una falacia o tipo de razonamiento y justifica la clasificación con elementos del caso.',file:'Actividad_1_sesion_3_RLM.html',qs:[['Generalizar a toda una población desde una muestra muy pequeña es…',['Modus ponens','Generalización apresurada','Silogismo válido'],1,'La muestra insuficiente no justifica una conclusión universal.'],['Afirmar que una persona está equivocada solo por quién es, sin evaluar sus razones, es…',['Ad hominem','Falsa causa','Modus tollens'],0,'Ad hominem ataca a la persona en vez de examinar el argumento.']]},
- {n:4,title:'Proporcionalidad y porcentajes',desc:'Resuelve porcentajes, razones y proporciones; interpreta cambios porcentuales en contexto.',evidence:'Muestra la proporción o cálculo, escribe unidades e interpreta el resultado.',file:'Actividad_1_sesion_4_RLM.html',qs:[['¿Cuánto es el 25% de 200?',['25','50','75'],1,'25% = 0.25; 0.25 × 200 = 50.'],['Un precio de $80 recibe un descuento del 15%. ¿Cuál es el precio final?',['$68','$72','$75'],0,'El descuento es 0.15 × 80 = 12; 80 − 12 = 68.']]},
- {n:5,title:'Álgebra, funciones y modelado',desc:'Traduce situaciones a expresiones, despeja variables y utiliza funciones lineales o por tramos.',evidence:'Define la variable, plantea el modelo, resuelve y verifica sustituyendo el resultado.',file:'Actividad_1_sesion_5_RLM.html',qs:[['Resuelve: 3x + 2 = 14.',['x = 3','x = 4','x = 5'],1,'Restamos 2: 3x = 12; dividimos entre 3: x = 4.'],['Un servicio cobra $50 fijos más $10 por hora h. ¿Qué función modela el costo?',['C(h)=50+10h','C(h)=10+50h','C(h)=60h'],0,'El costo fijo es 50 y el cargo variable es 10h.']]},
- {n:6,title:'Consolidación y nivelación',desc:'Sesión puente de recuperación: combina razonamiento, operaciones y explicación de procedimientos para consolidar las bases.',evidence:'Resuelve un ejercicio integrador y justifica cada paso con el concepto o regla correspondiente.',file:'Actividad_1_Razonamiento_logico_matemático.html',qs:[['Si 4 cuadernos cuestan $12 al mismo precio unitario, ¿cuánto cuestan 7?',['$18','$21','$24'],1,'El precio unitario es 12/4 = 3; entonces 7 × 3 = 21.'],['Si P implica Q y P es verdadera, ¿qué se puede concluir por modus ponens?',['Q','No Q','No se puede concluir nada'],0,'Modus ponens permite inferir Q a partir de P → Q y P.']]},
- {n:7,title:'Lógica categórica y conjuntos',desc:'Trabaja proposiciones A, E, I, O, el cuadrado de oposición y las operaciones básicas entre conjuntos.',evidence:'Traduce una proposición categórica y resuelve una operación de conjuntos con sus elementos.',file:'Actividad_1_sesion_7_RLM.html',qs:[['“Ningún algoritmo es justo” corresponde a qué tipo de proposición categórica?',['A: universal afirmativa','E: universal negativa','I: particular afirmativa'],1,'“Ningún S es P” es universal negativa (E).'],['Si A={1,2,3} y B={3,4}, ¿cuál es A ∩ B?',['{3}','{1,2,3,4}','{1,2,4}'],0,'La intersección contiene los elementos comunes a ambos conjuntos.']]},
- {n:8,title:'Silogismos categóricos',desc:'Evalúa silogismos con reglas de validez y diagramas de Venn; identifica términos medios no distribuidos.',evidence:'Identifica los tres términos y las premisas; representa o explica la regla de validez pertinente.',file:'Actividad_1_sesion_8_RLM.html',qs:[['El término medio de un silogismo debe…',['Aparecer distribuido al menos una vez en las premisas','Aparecer en la conclusión','Ser siempre particular'],0,'La regla exige que el término medio se distribuya al menos una vez.'],['¿Qué herramienta permite comprobar visualmente un silogismo categórico?',['Diagrama de Venn','Regla de tres','Tabla de multiplicar'],0,'Los diagramas de Venn representan las relaciones entre las clases.']]},
- {n:9,title:'Lógica proposicional',desc:'Traduce conectivos, construye tablas de verdad y clasifica fórmulas como tautologías, contradicciones o contingencias.',evidence:'Formaliza una oración y justifica su clasificación usando valores de verdad.',file:'Actividad_1_sesion_9_RLM.html',qs:[['¿Cuántas filas tiene la tabla de verdad de una fórmula con tres variables?',['6','8','9'],1,'Una tabla con n variables tiene 2ⁿ filas; 2³ = 8.'],['La fórmula P ∨ ¬P es…',['Tautología','Contradicción','Contingencia'],0,'La ley del tercero excluido es verdadera para todos los valores de P.']]},
- {n:10,title:'Deducción natural',desc:'Construye demostraciones paso a paso aplicando reglas de inferencia y reemplazo, justificando cada línea.',evidence:'Escribe premisas, derivaciones y regla usada en cada paso hasta llegar a la conclusión.',file:'Actividad_1_sesion_10_RLM.html',qs:[['De P → Q y P, ¿qué regla permite concluir Q?',['Modus tollens','Modus ponens','De Morgan'],1,'Modus ponens aplica: P → Q, P; por tanto Q.'],['Una demostración formal debe justificar cada línea con…',['Una regla de inferencia o equivalencia','Una intuición','Una opinión personal'],0,'La justificación hace verificable el paso deductivo.']]},
- {n:11,title:'Proyecto integrador',desc:'Integra argumentación, formalización lógica o de conjuntos, porcentajes y modelado cuantitativo en un proyecto aplicado.',evidence:'Presenta un problema, método, cálculos, argumento, limitaciones y conclusión sustentada.',file:'Actividad_1_sesion_11_RLM.html',qs:[['Un proyecto integrador debe…',['Combinar herramientas del curso en un mismo análisis','Usar solo porcentajes','Evitar explicar sus supuestos'],0,'La integración conecta razonamiento, formalización y cálculo.'],['Reconocer limitaciones y supuestos en un proyecto demuestra…',['Pensamiento crítico y honestidad intelectual','Falta de conocimiento','Una falacia formal'],0,'Explicitar límites permite valorar el alcance real de las conclusiones.']]}
+
+const sessions = [
+  {n:1,title:'Anatomía del discurso',desc:'Identifica premisas, conclusiones e indicadores argumentativos.',evidence:'Reconstruye un argumento y separa premisas y conclusión.',file:'Actividad_1_sesion_1_RLM.html',qs:[['¿Qué ofrece una premisa en un argumento?',['Una razón o apoyo','Una opinión sin relación','Siempre una conclusión'],0,'Las premisas ofrecen razones que apoyan la conclusión.'],['¿Cuál es un buen primer paso para analizar un argumento?',['Contar palabras','Identificar conclusión y razones','Decidir si estamos de acuerdo'],1,'Primero identifica qué se defiende y qué razones se ofrecen.']]},
+  {n:2,title:'Indicadores, verdad y validez',desc:'Distingue verdad, validez y solidez.',evidence:'Explica por qué verdad y validez son conceptos diferentes.',file:'Actividad_1_sesion_2_RLM.html',qs:[['La validez depende principalmente de…',['La opinión del lector','La relación lógica entre premisas y conclusión','La longitud del texto'],1,'La validez es una propiedad formal de la relación inferencial.'],['Un argumento sólido requiere…',['Validez y premisas verdaderas','Solo una conclusión verdadera','Un tema conocido'],0,'La solidez combina validez formal y premisas verdaderas.']]},
+  {n:3,title:'Deducción, inducción y falacias',desc:'Clasifica razonamientos y detecta falacias.',evidence:'Nombra una falacia o tipo de razonamiento y justifica su clasificación.',file:'Actividad_1_sesion_3_RLM.html',qs:[['Generalizar desde una muestra muy pequeña es…',['Generalización apresurada','Modus ponens','Deducción válida'],0,'Una muestra insuficiente no permite sostener una conclusión universal.'],['Atacar a la persona en vez de sus razones es…',['Ad hominem','Falsa causa','Silogismo válido'],0,'Ad hominem desplaza el análisis del argumento hacia la persona.']]},
+  {n:4,title:'Proporcionalidad y porcentajes',desc:'Resuelve porcentajes, razones y proporciones.',evidence:'Presenta el cálculo, las unidades y la interpretación.',file:'Actividad_1_sesion_4_RLM.html',qs:[['¿Cuánto es el 25% de 200?',['25','50','75'],1,'25% = 0.25; 0.25 × 200 = 50.'],['Un artículo de $80 tiene 15% de descuento. ¿Precio final?',['$68','$72','$75'],0,'El descuento es $12; $80 − $12 = $68.']]},
+  {n:5,title:'Álgebra, funciones y modelado',desc:'Plantea expresiones y funciones para modelar situaciones.',evidence:'Define variables, plantea el modelo y verifica el resultado.',file:'Actividad_1_sesion_5_RLM.html',qs:[['Resuelve 3x + 2 = 14.',['x = 3','x = 4','x = 5'],1,'Restamos 2 y dividimos entre 3: x = 4.'],['Costo fijo $50 más $10 por hora h:',['C(h)=50+10h','C(h)=10+50h','C(h)=60h'],0,'El costo fijo es 50 y el cargo variable es 10h.']]},
+  {n:6,title:'Consolidación',desc:'Integra operaciones, modelado y razonamiento.',evidence:'Explica un ejercicio integrador paso a paso.',file:'Actividad_6_Razonamiento_logico_matemático.html',qs:[['4 cuadernos cuestan $12 al mismo precio unitario. ¿Cuánto cuestan 7?',['$18','$21','$24'],1,'El precio unitario es $3; 7 × 3 = $21.'],['Si P → Q y P es verdadera, ¿qué concluye modus ponens?',['Q','No Q','Nada'],0,'Modus ponens permite concluir Q.']]},
+  {n:7,title:'Lógica categórica y conjuntos',desc:'Usa proposiciones categóricas y operaciones de conjuntos.',evidence:'Traduce una proposición y calcula una operación de conjuntos.',file:'Actividad_1_sesion_7_RLM.html',qs:[['“Ningún algoritmo es justo” es…',['A: universal afirmativa','E: universal negativa','I: particular afirmativa'],1,'“Ningún S es P” corresponde a la proposición E.'],['A={1,2,3}, B={3,4}; ¿A ∩ B?',['{3}','{1,2,3,4}','{1,2}'],0,'La intersección contiene los elementos comunes.']]},
+  {n:8,title:'Silogismos categóricos',desc:'Aplica reglas de validez y diagramas de Venn.',evidence:'Identifica el término medio y una regla aplicable.',file:'Actividad_1_sesion_8_RLM.html',qs:[['El término medio debe…',['Distribuirse al menos una vez','No aparecer en premisas','Ser la conclusión'],0,'Una regla exige distribuir el término medio al menos una vez.'],['Herramienta visual para revisar silogismos:',['Diagrama de Venn','Regla de tres','Fracción'],0,'Los diagramas de Venn representan relaciones entre clases.']]},
+  {n:9,title:'Lógica proposicional',desc:'Formaliza conectivos y construye tablas de verdad.',evidence:'Formaliza una oración y clasifica su tabla de verdad.',file:'Actividad_1_sesion_9_RLM.html',qs:[['Una fórmula con tres variables tiene…',['6 filas','8 filas','9 filas'],1,'Tiene 2³ = 8 filas.'],['P ∨ ¬P es…',['Tautología','Contradicción','Contingencia'],0,'P ∨ ¬P es verdadera para todos los valores de P.']]},
+  {n:10,title:'Deducción natural',desc:'Construye demostraciones justificando cada línea.',evidence:'Escribe premisas, derivaciones y regla usada en cada paso.',file:'Actividad_1_sesion_10_RLM.html',qs:[['De P → Q y P se infiere Q por…',['Modus ponens','Modus tollens','De Morgan'],0,'Modus ponens permite afirmar el consecuente al afirmar el antecedente.'],['Cada línea formal debe justificarse con…',['Una regla o equivalencia','Una opinión','Una intuición'],0,'Cada derivación debe citar su regla o equivalencia.']]},
+  {n:11,title:'Proyecto integrador',desc:'Integra argumentación, lógica, conjuntos y cálculo.',evidence:'Presenta problema, método, cálculos, conclusión y limitaciones.',file:'Actividad_1_sesion_11_RLM.html',qs:[['Un proyecto integrador debe…',['Combinar herramientas del curso','Usar solo porcentajes','Evitar explicar supuestos'],0,'Integra varias herramientas en un mismo análisis.'],['Reconocer limitaciones demuestra…',['Pensamiento crítico','Falta de conocimiento','Una falacia formal'],0,'Explicitar límites aclara el alcance de las conclusiones.']]}
 ];
-const STORAGE='rutaRecuperacionRLM_v2';let state={name:'',grades:{},evidence:{}};try{const saved=JSON.parse(localStorage.getItem(STORAGE)||'null');if(saved)state={...state,...saved,grades:saved.grades||{},evidence:saved.evidence||{}}}catch{}
-const $=id=>document.getElementById(id);let active=-1,answers=[],submitted=false;
-const route=$('route'),workspace=$('workspace');$('student').value=state.name;
-function save(){state.name=$('student').value.trim();localStorage.setItem(STORAGE,JSON.stringify(state));}
-function earned(){return sessions.filter(s=>Number.isFinite(state.grades[s.n])&&state.grades[s.n]>=7).length}
-function average(){const vals=sessions.map(s=>state.grades[s.n]).filter(Number.isFinite);return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null}
-function updateReport(){const rows=$('reportRows');rows.innerHTML='';sessions.forEach(s=>{const grade=state.grades[s.n];const tr=document.createElement('tr');tr.innerHTML=`<td>Sesión ${s.n}</td><td>${s.title}</td><td>${Number.isFinite(grade)?(grade>=7?'Aprobada':'Requiere repetir'):'Pendiente'}</td><td>${Number.isFinite(grade)?grade.toFixed(1):'—'}</td>`;rows.appendChild(tr)});$('reportStudent').textContent='Estudiante: '+(state.name||'No ha iniciado sesión');const avg=average();$('finalGrade').textContent=`Nota final: ${avg===null?'pendiente':avg.toFixed(1)+' / 10'} (${Object.keys(state.grades).length} de 11 evaluaciones registradas; ${earned()} aprobadas)`;}
-function drawRoute(){route.innerHTML='';sessions.forEach((s,i)=>{const grade=state.grades[s.n];const card=document.createElement('article');card.className='session-card'+(grade>=7?' completed':'')+(i===active?' current':'');card.innerHTML=`<div class="card-top"><span class="session-number">${String(i+1).padStart(2,'0')}</span><h3>Sesión ${s.n}: ${s.title}</h3></div><p>${s.desc}</p><div class="card-meta">${Number.isFinite(grade)?`Nota: <strong>${grade.toFixed(1)}/10</strong> · ${grade>=7?'Aprobada':'Repetir para aprobar'}`:'Sin evaluar'}</div><div class="card-actions"><button class="btn ${i===active?'primary':'secondary'}" type="button" data-index="${i}">${Number.isFinite(grade)?'Revisar / repetir':'Iniciar sesión'}</button></div>`;card.querySelector('button').addEventListener('click',()=>openSession(i));route.appendChild(card)});const count=earned(),avg=average(),pct=count/sessions.length*100;$('progressBar').style.width=pct+'%';document.querySelector('.progress').setAttribute('aria-valuenow',String(count));$('progressText').textContent=`${count} de 11 sesiones aprobadas`;$('completedCount').textContent=count;$('average').textContent=avg===null?'—':avg.toFixed(1);$('studentWelcome').textContent=state.name?`Estudiante: ${state.name}`:'';updateReport();}
-function start(){const name=$('student').value.trim();if(!name){$('loginError').hidden=false;$('student').focus();return}$('loginError').hidden=true;state.name=name;save();$('studentWelcome').textContent=`Estudiante: ${name}`;drawRoute();openSession(0);}
-function openSession(i){if(!state.name){$('loginError').hidden=false;$('student').focus();return}active=Math.max(0,Math.min(i,sessions.length-1));submitted=false;answers=Array(sessions[active].qs.length).fill(null);const s=sessions[active];workspace.hidden=false;$('workTitle').textContent=`Sesión ${s.n}: ${s.title}`;$('workPosition').textContent=`Ruta ${active+1} de 11 · Sesión académica ${s.n}`;$('workDescription').textContent=s.desc;$('workEvidence').textContent=s.evidence;$('activityLink').href=s.file;$('sessionEvidence').value=state.evidence[s.n]||'';$('gradeBox').classList.remove('show');$('nextBtn').hidden=true;$('submitBtn').hidden=false;$('prevBtn').disabled=active===0;const box=$('questions');box.innerHTML='';s.qs.forEach((q,qi)=>{const article=document.createElement('fieldset');article.className='question';article.innerHTML=`<legend class="small">Pregunta ${qi+1} de ${s.qs.length}</legend><h3>${q[0]}</h3><div>${q[1].map((opt,oi)=>`<label class="option"><input type="radio" name="q${qi}" value="${oi}"><span>${opt}</span></label>`).join('')}</div><div class="feedback" id="feedback-${qi}"></div>`;box.appendChild(article)});$('workspace').scrollIntoView({behavior:'smooth',block:'start'});drawRoute();}
-$('startBtn').addEventListener('click',start);$('student').addEventListener('keydown',e=>{if(e.key==='Enter')start()});$('student').addEventListener('input',()=>{if(!$('loginError').hidden&&$('student').value.trim())$('loginError').hidden=true});$('sessionEvidence').addEventListener('input',()=>{if(active>=0){state.evidence[sessions[active].n]=$('sessionEvidence').value;save()}});
-$('quizForm').addEventListener('submit',e=>{e.preventDefault();if(active<0||submitted)return;const s=sessions[active];let score=0,missing=false;s.qs.forEach((q,qi)=>{const chosen=document.querySelector(`input[name="q${qi}"]:checked`);const fb=$(`feedback-${qi}`);fb.className='feedback show';if(!chosen){missing=true;fb.classList.add('try');fb.textContent='Selecciona una respuesta antes de calificar.';return}const correct=Number(chosen.value)===q[2];if(correct)score++;fb.classList.add(correct?'good':'try');fb.textContent=(correct?'Correcto. ':'Revisa el concepto. ')+q[3];document.querySelectorAll(`input[name="q${qi}"]`).forEach(input=>input.disabled=true)});if(missing)return;submitted=true;const grade=Math.round(score/s.qs.length*100)/10;state.grades[s.n]=grade;save();const box=$('gradeBox');box.classList.add('show');box.innerHTML=`<div class="grade-number">${grade.toFixed(1)} / 10</div><strong>${grade>=7?'Sesión aprobada':'Aún no aprobada: repasa la guía y vuelve a intentarlo.'}</strong><p>${score} de ${s.qs.length} respuestas correctas. ${grade>=7?'La sesión queda registrada en tu boleta.':'La nota más reciente reemplazará la anterior al repetir la evaluación.'}</p>`;$('submitBtn').hidden=true;$('nextBtn').hidden=false;drawRoute();});
-$('prevBtn').addEventListener('click',()=>openSession(active-1));$('nextBtn').addEventListener('click',()=>{if(active<sessions.length-1)openSession(active+1);else{workspace.hidden=true;window.scrollTo({top:0,behavior:'smooth'})}});$('printSession').addEventListener('click',()=>{if(active<0)return;const s=sessions[active],grade=state.grades[s.n];const box=$('gradeBox');if(!Number.isFinite(grade)){box.classList.add('show');box.innerHTML='<strong>Primero completa y califica la evaluación para imprimir una nota.</strong>';return}const old=document.title;document.title=`Nota sesión ${s.n} - ${state.name}`;window.print();document.title=old});$('printReport').addEventListener('click',()=>{if(!state.name){alert('Inicia sesión con tu nombre para personalizar la boleta.');$('student').focus();return}window.print()});
+
+const STORAGE='rutaRecuperacionIntegrada_v3';
+let state={name:'',grades:{},evidence:{},studied:{}};
+try {
+  const saved=JSON.parse(localStorage.getItem(STORAGE)||'null');
+  if(saved) state={name:saved.name||'',grades:saved.grades||{},evidence:saved.evidence||{},studied:saved.studied||{}};
+} catch {}
+
+const $=id=>document.getElementById(id);
+let active=-1;
+let submitted=false;
+$('student').value=state.name;
+
+function save(){
+  state.name=$('student').value.trim();
+  localStorage.setItem(STORAGE,JSON.stringify(state));
+}
+
+function average(){
+  const grades=sessions.map(s=>state.grades[s.n]).filter(Number.isFinite);
+  return grades.length?grades.reduce((sum,g)=>sum+g,0)/grades.length:null;
+}
+
+function approved(){
+  return sessions.filter(s=>Number.isFinite(state.grades[s.n])&&state.grades[s.n]>=7).length;
+}
+
+function drawReport(){
+  const rows=$('reportRows');
+  rows.innerHTML='';
+  sessions.forEach(s=>{
+    const grade=state.grades[s.n];
+    const row=document.createElement('tr');
+    row.innerHTML=`<td>Sesión ${s.n}</td><td>${s.title}</td><td>${Number.isFinite(grade)?(grade>=7?'Aprobada':'Requiere repetir'):'Pendiente'}</td><td>${Number.isFinite(grade)?grade.toFixed(1):'—'}</td>`;
+    rows.appendChild(row);
+  });
+  $('reportStudent').textContent='Estudiante: '+(state.name||'No ha iniciado sesión');
+  const grades=sessions.map(s=>state.grades[s.n]).filter(Number.isFinite);
+  const avg=grades.length?grades.reduce((sum,g)=>sum+g,0)/grades.length:null;
+  $('finalGrade').textContent='Nota final: '+(avg===null?'pendiente':avg.toFixed(1)+' / 10')+' · '+grades.length+' de 11 evaluaciones registradas';
+}
+
+function drawRoute(){
+  const route=$('route');
+  route.innerHTML='';
+  sessions.forEach((s,index)=>{
+    const grade=state.grades[s.n];
+    const previousApproved=sessions.slice(0,index).every(prev=>state.grades[prev.n]>=7);
+    const canOpen=Boolean(state.name)&&(previousApproved||Number.isFinite(grade));
+    const card=document.createElement('article');
+    card.className='card'+(grade>=7?' completed':'')+(index===active?' current':'');
+    card.innerHTML=`<div class="card-top"><span class="number">${index+1}</span><h3>Sesión ${s.n}: ${s.title}</h3></div><p>${s.desc}</p><div class="card-meta">${Number.isFinite(grade)?`Nota: <strong>${grade.toFixed(1)}/10</strong> · ${grade>=7?'Aprobada':'Repetir'}`:'Sin evaluar'} · ${state.studied[s.n]?'Actividad revisada':'Actividad pendiente'}</div><div class="card-actions"><button class="btn ${index===active?'primary':'secondary'}" type="button" ${canOpen?'':'disabled'}>${Number.isFinite(grade)?'Revisar / repetir':'Iniciar sesión'}</button></div>`;
+    card.querySelector('button').addEventListener('click',()=>openSession(index));
+    route.appendChild(card);
+  });
+  const count=approved();
+  const avg=average();
+  $('progressBar').style.width=(count/sessions.length*100)+'%';
+  $('progressText').textContent=count+' de 11 aprobadas';
+  $('approved').textContent=count;
+  $('average').textContent=avg===null?'—':avg.toFixed(1);
+  $('welcome').textContent=state.name?'Estudiante: '+state.name:'';
+  drawReport();
+}
+
+function start(){
+  const name=$('student').value.trim();
+  if(!name){$('loginError').hidden=false;$('student').focus();return;}
+  $('loginError').hidden=true;
+  state.name=name;
+  save();
+  drawRoute();
+  openSession(0);
+}
+
+function openSession(index){
+  if(!state.name){$('loginError').hidden=false;$('student').focus();return;}
+  active=Math.max(0,Math.min(index,sessions.length-1));
+  submitted=false;
+  const session=sessions[active];
+
+  $('workspace').hidden=false;
+  $('workTitle').textContent=`Sesión ${session.n}: ${session.title}`;
+  $('workPosition').textContent=`Ruta ${active+1} de 11`;
+  $('workDescription').textContent=session.desc;
+  $('workEvidence').textContent=session.evidence;
+  $('activityFrame').src=session.file;
+  $('activityZone').classList.add('show');
+  $('lockedBox').style.display='block';
+  $('studiedCheck').checked=false;
+  $('enableQuiz').disabled=true;
+  $('quizZone').hidden=true;
+  $('gradeBox').classList.remove('show');
+  $('sessionEvidence').value=state.evidence[session.n]||'';
+  $('prevBtn').disabled=active===0;
+  drawRoute();
+  $('workspace').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+$('startBtn').addEventListener('click',start);
+$('student').addEventListener('keydown',event=>{if(event.key==='Enter')start();});
+$('student').addEventListener('input',()=>{if($('student').value.trim())$('loginError').hidden=true;});
+
+$('studiedCheck').addEventListener('change',event=>{
+  $('enableQuiz').disabled=!event.target.checked;
+});
+
+$('enableQuiz').addEventListener('click',()=>{
+  if(!$('studiedCheck').checked)return;
+  const session=sessions[active];
+  state.studied[session.n]=true;
+  save();
+  $('activityZone').classList.remove('show');
+  $('lockedBox').style.display='none';
+  $('quizZone').hidden=false;
+  buildQuiz();
+  drawRoute();
+  $('quizZone').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+function buildQuiz(){
+  const session=sessions[active];
+  const questions=$('questions');
+  questions.innerHTML='';
+  session.qs.forEach((question,index)=>{
+    const fieldset=document.createElement('fieldset');
+    fieldset.className='question';
+    fieldset.innerHTML=`<legend class="small">Pregunta ${index+1} de ${session.qs.length}</legend><h3>${question[0]}</h3>${question[1].map((option,optionIndex)=>`<label class="option"><input type="radio" name="q${index}" value="${optionIndex}"><span>${option}</span></label>`).join('')}<div class="feedback" id="feedback${index}"></div>`;
+    questions.appendChild(fieldset);
+  });
+  $('submitBtn').hidden=false;
+  $('nextBtn').hidden=true;
+}
+
+$('sessionEvidence').addEventListener('input',()=>{
+  if(active>=0){
+    state.evidence[sessions[active].n]=$('sessionEvidence').value;
+    save();
+  }
+});
+
+$('quizForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  if(active<0||submitted)return;
+
+  const session=sessions[active];
+  let score=0;
+  let missing=false;
+
+  session.qs.forEach((question,index)=>{
+    const selected=document.querySelector(`input[name="q${index}"]:checked`);
+    const feedback=$('feedback'+index);
+    feedback.className='feedback show';
+
+    if(!selected){
+      missing=true;
+      feedback.classList.add('try');
+      feedback.textContent='Selecciona una respuesta antes de calificar.';
+      return;
+    }
+
+    const correct=Number(selected.value)===question[2];
+    if(correct)score++;
+    feedback.classList.add(correct?'good':'try');
+    feedback.textContent=(correct?'Correcto. ':'Revisa el concepto. ')+question[3];
+    document.querySelectorAll(`input[name="q${index}"]`).forEach(input=>input.disabled=true);
+  });
+
+  if(missing)return;
+
+  submitted=true;
+  const grade=Math.round(score/session.qs.length*100)/10;
+  state.grades[session.n]=grade;
+  save();
+
+  $('gradeBox').classList.add('show');
+  $('gradeBox').innerHTML=`<div class="grade-number">${grade.toFixed(1)} / 10</div><strong>${grade>=7?'Sesión aprobada':'Sesión no aprobada: repasa la actividad y vuelve a intentarlo.'}</strong><p>${score} de ${session.qs.length} respuestas correctas. ${grade>=7?'Tu nota se registró en la boleta.':'Al repetir la evaluación, la nota nueva reemplazará la anterior.'}</p>`;
+  $('submitBtn').hidden=true;
+  $('nextBtn').hidden=false;
+  drawRoute();
+});
+
+$('prevBtn').addEventListener('click',()=>openSession(active-1));
+$('nextBtn').addEventListener('click',()=>{
+  if(state.grades[sessions[active].n]<7){
+    $('gradeBox').innerHTML+='<p>Aprueba esta sesión con 7/10 o más antes de avanzar.</p>';
+    $('nextBtn').hidden=true;
+    return;
+  }
+  if(active<sessions.length-1)openSession(active+1);
+  else window.scrollTo({top:0,behavior:'smooth'});
+});
+$('printBtn').addEventListener('click',()=>window.print());
+
 drawRoute();
 </script>
 </body>
